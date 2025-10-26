@@ -1,0 +1,815 @@
+html {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: BLANCHEDALMOND;
+  /* width: 100%; */
+}
+.left {
+  position: relative;
+  left: 85%;
+  top: 85%;
+  width: 10%;
+  border: 1px solid black;
+  font-size: 1vw;
+  background: transparent;
+  height: 10%;
+  border-radius: 100%;
+}
+
+.right {
+  border-radius: 100%;
+  border: 1px solid black;
+  position: relative;
+  top: 85%;
+  left: 5%;
+  width: 10%;
+  height: 10%;
+  font-size: 1vw;
+}
+
+.speak:hover {
+  background: lightgray;
+}
+
+button {
+  font-family: inherit;
+  font-size: 100%;
+  /* background: transparent; */
+  /* appearance: button;
+  border-color: #d5e2e9;
+  border-style: solid; */
+  /* border-width: 0; */
+}
+
+.highlight {
+  background-color: yellow;
+  transition: background-color 2s;
+}
+/* ============================
+    Table of Contents 
+=============================== */
+.toc {
+  margin: 0 auto 1.5 rem;
+  width: 80%;
+  padding: 0 1.5rem;
+  font-size: 18px;
+}
+
+.toc-container {
+  width: 15%;
+  height: auto;
+  background-color: white;
+}
+
+@media only screen and (max-width: 1340px) {
+  .toc-container {
+    visibility: hidden;
+  }
+}
+.toc-list {
+  display: block;
+}
+
+.toc-list button {
+  padding: 10px;
+  font-size: 18px;
+  width: 100%;
+}
+
+/* ===============================
+    Main Page Content 
+  ===============================*/
+
+.ui {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+.viewport {
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+.container {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  /* flex-shrink: 0; */
+}
+
+/* #flipbook {
+  width: 100%;
+  height: 100%;
+} */
+
+.container #flipbook {
+  margin-top: 20px;
+  margin-left: 20px;
+  flex-shrink: 0;
+}
+
+body {
+  background-color: #f4f7f9;
+}
+
+@media only screen and (max-width: 1340px) {
+  #flipbook {
+    width: 50%;
+    height: 700;
+  }
+}
+
+button {
+  cursor: pointer;
+}
+
+/* ===============================
+   Top of Page header/Header buttons
+  ===============================*/
+
+#border-pic {
+  margin-left: 5px;
+}
+
+.ui_header {
+  display: flex;
+  background-color: #512228;
+  width: 100%;
+  height: 60px;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#navigators {
+  display: flex;
+  width: 100px;
+}
+
+#navigators button {
+  margin: 5px 5px;
+}
+
+/* #navigators  {
+  display: flex;
+  justify-content: space-evenly;
+} */
+
+#next-page svg,
+#prev-page svg {
+  width: 100%;
+  height: 60px;
+}
+
+#coverpage {
+  width: 100%;
+  height: 100%;
+}
+
+button:focus {
+  outline: 5px auto -webkit-focus-ring-color;
+}
+
+.dropbtn {
+  background-color: #512228;
+  background-image: url(../img/language-icon.svg);
+  color: white;
+  margin-top: 10px;
+  padding-right: 15px;
+  height: 40px;
+  width: 50px;
+  border: none;
+}
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+  margin-right: 2px;
+  margin-bottom: 2px;
+}
+
+.dropdown-content {
+  margin-top: 6px;
+  display: none;
+  position: absolute;
+  background-color: #f1f1f1;
+  min-width: 160px;
+  box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+  z-index: 1;
+}
+
+.dropdown-content button {
+  color: black;
+  padding: 12px 16px;
+  text-align: left;
+  text-decoration: none;
+  min-width: 160px;
+  display: block;
+}
+.dropdown-content button:hover {
+  background-color: #ddd;
+}
+
+.show {
+  display: block;
+}
+
+.helpbtn {
+  background-color: #512228;
+  border: none;
+}
+/* ===============================
+    Course Standard Styles
+  ===============================*/
+h2 {
+  width: 95%;
+  font-size: 1.5rem;
+  padding-bottom: 10px;
+  border-bottom: 1px solid black;
+}
+
+p {
+  width: 95%;
+  display: block;
+  margin-block-start: 1em;
+  margin-block-end: 1em;
+  margin-inline-start: 0px;
+  margin-inline-end: 0px;
+}
+
+.bg-white {
+  background-color: #fff;
+}
+
+.accent-left {
+  border-left-color: #512228;
+  border-left-width: 0.5rem !important;
+  padding-left: 15px;
+}
+
+.flex-shrink-0 {
+  flex-shrink: 0;
+}
+
+.flex {
+  display: flex;
+}
+
+img {
+  margin: 0;
+  max-width: 100%;
+  height: auto;
+}
+
+image {
+  margin: 0;
+  width: 100%;
+  height: auto;
+}
+
+/* ===============================
+    Turn.js Flipbook Styles
+  ===============================*/
+
+.content {
+  margin: 20px;
+  width: 100%;
+  height: auto;
+  font-size: 18px;
+}
+
+/* #flipbook {
+   display: flex;
+    margin: auto;
+    justify-content: center;
+    align-items: center;
+} */
+
+#flipbook .page {
+  background-color: white;
+  width: 100%;
+  height: 100%;
+}
+
+#flipbook .shadow {
+  box-shadow: 0 4px 10px #666;
+}
+
+#flipbook .even {
+  background: -webkit-gradient(
+    linear,
+    left top,
+    right top,
+    color-stop(0.95, #fff),
+    color-stop(1, #dadada)
+  );
+  background-image: -webkit-linear-gradient(left, #fff 95%, #dadada 100%),
+    url("./assets/img/cat.jpg");
+  background-image: -moz-linear-gradient(left, #fff 95%, #dadada 100%);
+  background-image: -ms-linear-gradient(left, #fff 95%, #dadada 100%);
+  background-image: -o-linear-gradient(left, #fff 95%, #dadada 100%);
+  background-image: linear-gradient(left, #fff 95%, #dadada 100%);
+}
+
+#flipbook .odd {
+  background: -webkit-gradient(
+    linear,
+    right top,
+    left top,
+    color-stop(0.95, #fff),
+    color-stop(1, #cacaca)
+  );
+  background-image: -webkit-linear-gradient(right, #fff 95%, #cacaca 100%);
+  background-image: -moz-linear-gradient(right, #fff 95%, #cacaca 100%);
+  background-image: -ms-linear-gradient(right, #fff 95%, #cacaca 100%);
+  background-image: -o-linear-gradient(right, #fff 95%, #cacaca 100%);
+  background-image: linear-gradient(right, #fff 95%, #cacaca 100%);
+}
+
+/* Flipcards V2 */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-gap: 30px;
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.wrap {
+  height: 300px;
+  width: 300px;
+  border-radius: 100%;
+}
+
+.wrap .card {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: transform 1s;
+  transform-style: preserve-3d;
+  cursor: pointer;
+  position: relative;
+}
+
+.wrap .card.flipped {
+  transform: rotateY(180deg);
+}
+
+.wrap .card .front,
+.wrap .card .back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  color: darkslategrey;
+  text-align: center;
+  font-size: 15px;
+  justify-content: center;
+  align-items: center;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  background: lightblue;
+  border-radius: 100%;
+  border: 3px solid dimgrey;
+}
+
+.wrap .card .front img {
+  object-fit: cover;
+  width: 99%;
+  height: 99%;
+  border-radius: 100%;
+}
+
+.wrap .card .front:after {
+  content: "->";
+  position: absolute;
+
+  left: 0;
+  right: 0;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+  display: block;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.wrap .card .back {
+  transform: rotateY(180deg);
+  background: #2e2e40;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Carousel
+  ============================================================================= */
+
+/* .my-12 {
+    margin-top: 3px;
+    margin-bottom: 3px;
+  }
+
+  .carousel {
+    position: relative;
+    overflow: hidden;
+    background-color: lightgrey;
+    border-radius: 25px;
+    padding: 0.5em;
+  }
+  
+  .carousel__items {
+    position: relative;
+    display: flex;
+    align-items: center;
+  
+    min-height: 3rem;
+    width: 100%;
+    transition: left 0.25s ease-in-out;
+  }
+  
+  .carousel__item {
+    flex: 1 0 auto;
+    text-align: center;
+    opacity: 1;
+    width: 100%;
+    transition: opacity 0.25s ease-in;
+  }
+  
+  .carousel__item [aria-hidden="true"] {
+    opacity: 0;
+  } */
+
+/* Carousel previous, next buttons */
+
+/* .carousel__button {
+    position: absolute;
+    top: 50%;
+    z-index: 10;
+    background-color: rgba(255, 255, 255, 0.75);
+    color: currentColor;
+    border: 3px solid transparent;
+    border-radius: 50%;
+    margin: 0.5em;
+    padding: 0.5em;
+    height: 48px;
+    width: 48px;
+    transform: translateY(-50%);
+  }
+  
+  .carousel__button[data-next-slide] {
+    right: 0;
+  }
+  
+  .carousel__button:focus,
+  .carousel__button:hover {
+    background-color: #ffffff;
+  }
+  
+  .carousel__button:focus {
+    border-color: currentColor;
+    outline: none;
+  }
+  
+  .carousel__button.disabled,
+  .carousel__button[disabled][disabled] {
+    opacity: 0.25;
+  }
+  
+  .carousel__button svg {
+    position: absolute;
+    left: 20%;
+    top: 20%;
+    width: 60%;
+    height: 60%;
+    fill: currentColor;
+  } */
+
+/* Carousel indicator buttons */
+
+/* .carousel__indicators {
+    display: flex;
+    justify-content: center;
+  }
+  
+  .carousel__indicators > button {
+    background-color: currentColor;
+    border: none;
+    border-radius: 50%;
+    margin: 0 0.25rem;
+    padding: 0;
+    height: 14px;
+    width: 14px;
+    opacity: 0.25;
+  }
+  
+  .carousel__indicators > button:focus,
+  .carousel__indicators > button:hover {
+    opacity: 1;
+    outline: none;
+  }
+  
+  .carousel__indicators > button.disabled,
+  .carousel__indicators > button[disabled][disabled] {
+    opacity: 1;
+  }
+  
+.flex {
+  display: flex;
+}
+
+.flex-row {
+  flex-direction: row;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.px-12 {
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+.py-4 {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+} */
+
+/*
+  Click to Reveal
+  ============================================================================= */
+.clicktoreveal_group {
+  /*background-color: lightgrey;*/
+  background-color: transparent;
+  border-radius: 5px;
+}
+
+.clicktoreveal_item {
+  width: 100%;
+  display: flex;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  margin-top: 1rem;
+}
+
+.clicktoreveal_img {
+  height: 70px;
+  width: 70px;
+  cursor: pointer;
+  /* vertical-align: middle; */
+  vertical-align: top;
+}
+
+.clicktoreveal_image {
+  display: flex;
+  align-items: center;
+  border: none;
+}
+
+.clicktoreveal_image:hover,
+.clicktoreveal_image:active,
+.clicktoreveal_image:focus {
+  border: none;
+  outline: none;
+}
+
+.clicktoreveal_image:focus-visible {
+  outline: 3px solid black;
+}
+
+.clicktoreveal_info {
+  /* background-color: #fff;*/
+  background-color: transparent;
+  width: 90%;
+  border-radius: 5px;
+  margin-top: 5px;
+  margin-bottom: 5px;
+  padding-left: 10px;
+  visibility: hidden;
+}
+
+.moduleButton {
+  position: relative;
+  width: 300px;
+  /*height: 300px;*/
+}
+
+.moduleButton:hover,
+.moduleButton:focus,
+.moduleButton:active {
+  outline: none;
+}
+
+.moduleButtonImage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 300px;
+  height: 300px;
+}
+
+/* ===============================================
+        Popup Content
+  ================================================*/
+
+.popup4 {
+  position: fixed;
+  left: 0%;
+  top: 0%;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.1);
+  transition: visibility 0s linear 0.25s, opacity 0.25s 0s, transform 0.25s;
+}
+
+.popup-content4 {
+  position: relative;
+  top: 55%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: black;
+  background-color: #f5979e;
+  padding: 1rem 1.5rem;
+  width: 50%;
+  border-radius: 0.5rem;
+  z-index: 10;
+}
+
+.close-button4 {
+  float: right;
+  width: 1.5rem;
+  line-height: 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  border-radius: 0.25rem;
+  background-color: lightgrey;
+  z-index: 10;
+}
+
+.close-button4:hover {
+  background-color: darkgray;
+}
+
+.show-popup4 {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+  transition: visibility 0s linear 0s, opacity 0.25s 0s, transform 0.25s;
+}
+
+.popup5 {
+  position: fixed;
+  left: 0%;
+  top: 0%;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.1);
+  transition: visibility 0s linear 0.25s, opacity 0.25s 0s, transform 0.25s;
+}
+
+.popup-content5 {
+  position: relative;
+  top: 55%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: black;
+  background-color: #feeda0;
+  padding: 1rem 1.5rem;
+  width: 90%;
+  border-radius: 0.5rem;
+  z-index: 10;
+}
+
+.close-button5 {
+  float: right;
+  width: 1.5rem;
+  line-height: 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  border-radius: 0.25rem;
+  background-color: lightgrey;
+  z-index: 10;
+}
+
+.close-button5:hover {
+  background-color: darkgray;
+}
+
+.show-popup5 {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+  transition: visibility 0s linear 0s, opacity 0.25s 0s, transform 0.25s;
+}
+.popup6 {
+  position: fixed;
+  left: 0%;
+  top: 0%;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.1);
+  transition: visibility 0s linear 0.25s, opacity 0.25s 0s, transform 0.25s;
+}
+
+.popup-content6 {
+  position: relative;
+  top: 55%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: black;
+  background-color: #9f9fce;
+  padding: 1rem 1.5rem;
+  width: 90%;
+  border-radius: 0.5rem;
+  z-index: 10;
+}
+
+.close-button6 {
+  float: right;
+  width: 1.5rem;
+  line-height: 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  border-radius: 0.25rem;
+  background-color: lightgrey;
+  z-index: 10;
+}
+
+.close-button6:hover {
+  background-color: darkgray;
+}
+
+.show-popup6 {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+  transition: visibility 0s linear 0s, opacity 0.25s 0s, transform 0.25s;
+}
+
+.popup7 {
+  position: fixed;
+  left: 0%;
+  top: 0%;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.1);
+  transition: visibility 0s linear 0.25s, opacity 0.25s 0s, transform 0.25s;
+}
+
+.popup-content7 {
+  position: relative;
+  top: 55%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: black;
+  background-color: #a7dde8;
+  padding: 1rem 1.5rem;
+  width: 90%;
+  border-radius: 0.5rem;
+  z-index: 10;
+}
+
+.close-button7 {
+  float: right;
+  width: 1.5rem;
+  line-height: 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  border-radius: 0.25rem;
+  background-color: lightgrey;
+  z-index: 10;
+}
+
+.close-button7:hover {
+  background-color: darkgray;
+}
+
+.show-popup7 {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+  transition: visibility 0s linear 0s, opacity 0.25s 0s, transform 0.25s;
+}

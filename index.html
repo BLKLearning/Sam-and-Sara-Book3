@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title class="lang" data-localize="title">OH NO, DOUGLAS!</title>
+    <!-- <meta name="viewport" content="width = 1050, user-scalable = no" /> -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./assets/css/main.css" />
+  </head>
+
+  <script type="text/javascript" src="./assets/js/jquery.min.js"></script>
+  <script
+    type="text/javascript"
+    src="./assets/js/modernizr.2.5.3.min.js"
+  ></script>
+  <script type="text/javascript" src="./assets/js/turn.js"></script>
+
+  <body>
+    <div class="ui__splash">
+      <div class="clickableContainer">
+        <div
+          id="backgroundImage"
+          class="image"
+          data-localize="backgroundImg"
+          role="presentation"
+        ></div>
+        <button
+          class="imageButton startBookEnglish"
+          onclick="startBook('en');"
+          onmouseenter="showHighlight(this)"
+          onmouseleave="hideHighlight(this)"
+          onfocus="showHighlight(this)"
+          onfocusout="hideHighlight(this)"
+          aria-label="Open book in English"
+        ></button>
+        <img
+          class="highlightButton"
+          src="./assets/img/template/EN-highlight.png"
+          style="opacity: 0"
+          role="presentation"
+        />
+        <button
+          class="imageButton startBookFrench"
+          onclick="startBook('fr');"
+          onmouseenter="showHighlight(this)"
+          onmouseleave="hideHighlight(this)"
+          onfocus="showHighlight(this)"
+          onfocusout="hideHighlight(this)"
+          lang="fr-CA"
+          aria-label="Livre ouvert en français"
+        ></button>
+        <img
+          class="highlightButton"
+          src="./assets/img/template/FR-highlight.png"
+          style="opacity: 0"
+          role="presentation"
+        />
+      </div>
+    </div>
+    <header>
+      <div class="ui__header bg-primary text-white" style="display: none">
+        <div class="flex">
+          <img src="./assets/img/template/logo-flag.svg" alt="" class="mx-2" />
+          <div data-localize="titlebarimage1" class="image">
+            <img src="./assets/img/template/phac-text-en.svg" />
+          </div>
+        </div>
+
+        <div class="flex">
+          <!-- Language buttons -->
+
+          <div class="dropdown">
+            <button
+              onclick="myFunction()"
+              class="dropbtn aria"
+              data-localize="Language"
+              aria-expanded="false"
+              aria-haspopup="true"
+              aria-controls="myDropdown"
+              id="myDropdownBtn"
+            ></button>
+            <ul
+              role="menu"
+              id="myDropdown"
+              class="dropdown-content"
+              aria-labelledby="myDropdownBtn"
+              style="
+                margin-top: 0px;
+                margin-left: 0px;
+                padding-left: 0px;
+                list-style: none;
+              "
+            >
+              <li role="none">
+                <button role="menuitem" lang="en-CA" class="translate" id="en">
+                  English
+                </button>
+              </li>
+              <li role="none">
+                <button role="menuitem" lang="fr-CA" class="translate" id="fr">
+                  Français
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Resources button -->
+          <!-- <button class="resbtn" data-modal-show="modal-02">
+          <img
+            src="./assets/img/template/noun_Folder_2349104.png"
+            width="50px"
+            height="50px"
+          />
+        </button> -->
+
+          <!-- <nav id="navigators">
+          <button id="prev-page" onclick="pagePrevious()">
+            <svg aria-hidden="true">
+              <use xlink:href="#icon-page-prev"></use>
+            </svg>
+          </button>
+          <button id="next-page" onclick="pageNext()">
+            <svg aria-hidden="true">
+              <use xlink:href="#icon-page-next"></use>
+            </svg>
+          </button>
+        </nav> -->
+        </div>
+      </div>
+    </header>
+
+    <main class="ui__main" style="display: none">
+      <div class="flipbook-viewport">
+        <div id="drag-palette" aria-label="Drag palette">
+          <div
+            class="drag-token"
+            style="background: #39c5bb"
+            title="Teal square"
+          ></div>
+          <!-- add more tokens if you like -->
+        </div>
+        <div class="container">
+          <!-- <img src="./assets/img/Turnpage-icon.svg" style="
+          width: 4%;
+          height: 5%;
+          position: relative;
+          transform: scaleX(-1);
+          margin-right: 2em;
+      "> -->
+          <div
+            id="maincontent"
+            tabindex="-1"
+            class="flipbook"
+            style="margin-left: auto; margin-right: auto"
+          >
+            <div class="page lang">
+              <div class="inner" style="background: white">
+                <div class="image" data-localize="M00-Title">
+                  <img
+                    class="inner-page"
+                    tabindex="0"
+                    src="./assets/img/SS_Title.jpg"
+                  />
+                </div>
+                <h3
+                  id="page1"
+                  style="
+                    text-align: center;
+                    font-size: 2vw;
+                    margin: 0px auto;
+                    width: 70%;
+                    position: absolute;
+                    top: 33%;
+                    left: 16%;
+                  "
+                >
+                  <span
+                    class="lang font-blackmarker"
+                    data-localize="M00-1"
+                  ></span>
+                </h3>
+              </div>
+            </div>
+            <div tabindex="0" class="page lang">
+              <div class="inner" style="background: white">
+                <div class="image" data-localize="M01-0">
+                  <!-- <img
+                    class="inner-page"
+                    alt="A young triceratops, named Douglas, is carrying a reusable water bottle and his knapsack on this shoulder. He is wearing an orange shirt and blue pants. The title reads, 'Oh No, Douglas.'"
+                    src="assets/img/1INSIDECOVER.jpg"
+                  /> -->
+                </div>
+                <div id="page2">
+                  <span
+                    class="lang font-blackmarker"
+                    style="
+                      font-size: 1vw;
+                      text-align: center;
+                      margin: 0 auto;
+                      width: 29%;
+                      position: absolute;
+                      top: 21%;
+                      left: 6%;
+                      transform: rotate(-13deg);
+                    "
+                    data-localize="M01-1"
+                    >OH NO!</span
+                  >
+
+                  <span
+                    class="lang separate-line"
+                    data-localize="M01-2"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 75%;
+                      position: absolute;
+                      top: 69%;
+                      left: 12.5%;
+                    "
+                    >What healthy hygiene rule did Douglas forget?</span
+                  >
+
+                  <span
+                    class="lang separate-line2"
+                    data-localize="M01-3"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 75%;
+                      position: absolute;
+                      top: 75%;
+                      left: 12.5%;
+                    "
+                    >Why is this rule important?</span
+                  >
+
+                  <span
+                    class="lang separate-line"
+                    data-localize="M01-4"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 75%;
+                      position: absolute;
+                      top: 81%;
+                      left: 12.5%;
+                    "
+                    >What does he need to do?</span
+                  >
+                  <span
+                    class="lang separate-line"
+                    data-localize="M01-5"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 75%;
+                      position: absolute;
+                      top: 87.5%;
+                      left: 12.5%;
+                    "
+                    >What does he need to do?</span
+                  >
+                </div>
+                <div class="circle" style="bottom: 2%">
+                  <span class="number">1</span>
+                </div>
+              </div>
+            </div>
+            <div tabindex="0" class="page lang">
+              <div class="inner" style="background: white">
+                <div class="image" data-localize="M02-0">
+                  <!-- <img
+                    class="inner-page"
+                    alt="A young triceratops, named Douglas, is carrying a reusable water bottle and his knapsack on this shoulder. He is wearing an orange shirt and blue pants. The title reads, 'Oh No, Douglas.'"
+                    src="assets/img/1INSIDECOVER.JPG"
+                  /> -->
+                </div>
+                <div id="page3">
+                  <span
+                    class="lang font-blackmarker"
+                    style="
+                      font-size: 1vw;
+                      text-align: center;
+                      margin: 0 auto;
+                      width: 29%;
+                      position: absolute;
+                      top: 18%;
+                      left: 71%;
+                    "
+                    data-localize="M02-1"
+                    >OH NO!</span
+                  >
+
+                  <span
+                    class="lang separate-line"
+                    data-localize="M02-2"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 75%;
+                      position: absolute;
+                      top: 69%;
+                      left: 12.5%;
+                    "
+                    >What healthy hygiene rule did Douglas forget?</span
+                  >
+
+                  <span
+                    class="lang separate-line2"
+                    data-localize="M02-3"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 75%;
+                      position: absolute;
+                      top: 75%;
+                      left: 12.5%;
+                    "
+                    >Why is this rule important?</span
+                  >
+
+                  <span
+                    class="lang separate-line"
+                    data-localize="M02-4"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 75%;
+                      position: absolute;
+                      top: 81%;
+                      left: 12.5%;
+                    "
+                    >What does he need to do?</span
+                  >
+                  <span
+                    class="lang separate-line"
+                    data-localize="M02-5"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 75%;
+                      position: absolute;
+                      top: 87.5%;
+                      left: 12.5%;
+                    "
+                    >What does he need to do?</span
+                  >
+                </div>
+                <div class="circle" style="bottom: 2%">
+                  <span class="number">2</span>
+                </div>
+              </div>
+            </div>
+            <div tabindex="0" class="page">
+              <div class="inner">
+                <div class="image" data-localize="M03-0">
+                  <img
+                    class="inner-page"
+                    src="./assets/img/SS_Title.jpg"
+                    tabindex="0"
+                  />
+                </div>
+
+                <div id="page4">
+                  <span
+                    class="lang font-blackmarker"
+                    style="
+                      font-size: 1vw;
+                      text-align: center;
+                      margin: 0 auto;
+                      width: 33%;
+                      position: absolute;
+                      top: 12%;
+                      left: 13%;
+                      transform: rotate(-18deg);
+                    "
+                    data-localize="M03-1"
+                    >OH NO!</span
+                  >
+
+                  <span
+                    class="lang separate-line"
+                    data-localize="M03-2"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 75%;
+                      position: absolute;
+                      top: 69%;
+                      left: 12.5%;
+                    "
+                    >What healthy hygiene rule did Douglas forget?</span
+                  >
+
+                  <span
+                    class="lang separate-line2"
+                    data-localize="M03-3"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 75%;
+                      position: absolute;
+                      top: 75%;
+                      left: 12.5%;
+                    "
+                    >Why is this rule important?</span
+                  >
+
+                  <span
+                    class="lang separate-line"
+                    data-localize="M03-4"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 75%;
+                      position: absolute;
+                      top: 81%;
+                      left: 12.5%;
+                    "
+                    >What does he need to do?</span
+                  >
+                  <span
+                    class="lang separate-line"
+                    data-localize="M03-5"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 75%;
+                      position: absolute;
+                      top: 87.5%;
+                      left: 12.5%;
+                    "
+                    >What does he need to do?</span
+                  >
+                </div>
+                <div class="circle" style="bottom: 2%">
+                  <span class="number">3</span>
+                </div>
+              </div>
+            </div>
+            <div tabindex="0" class="page">
+              <div class="inner">
+                <div class="image" data-localize="M04-0">
+                  <img
+                    src="assets/img/13.jpg"
+                    class="inner-page"
+                    alt="In the hallway standing behind Douglas, there are two other characters: one is a pink flamingo wearing a light blue shirt, and purple shorts, and the other is a panda bear holding a red bag, wearing a purple dress, and blue pants. The text reads, “He is very excited and cannot wait to make new friends."
+                  />
+                </div>
+
+                <div id="page5">
+                  <span
+                    class="lang font-blackmarker"
+                    style="
+                      font-size: 1vw;
+                      text-align: center;
+                      margin: 0 auto;
+                      width: 29%;
+                      position: absolute;
+                      top: 16%;
+                      left: 67%;
+                      transform: rotate(8deg);
+                    "
+                    data-localize="M04-1"
+                    >OH NO!</span
+                  >
+
+                  <span
+                    class="lang separate-line"
+                    data-localize="M04-2"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 75%;
+                      position: absolute;
+                      top: 69%;
+                      left: 12.5%;
+                    "
+                    >What healthy hygiene rule did Douglas forget?</span
+                  >
+
+                  <span
+                    class="lang separate-line2"
+                    data-localize="M04-3"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 75%;
+                      position: absolute;
+                      top: 75%;
+                      left: 12.5%;
+                    "
+                    >Why is this rule important?</span
+                  >
+
+                  <span
+                    class="lang separate-line"
+                    data-localize="M04-4"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 75%;
+                      position: absolute;
+                      top: 81%;
+                      left: 12.5%;
+                    "
+                    >What does he need to do?</span
+                  >
+                  <span
+                    class="lang separate-line"
+                    data-localize="M04-5"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 75%;
+                      position: absolute;
+                      top: 87.5%;
+                      left: 12.5%;
+                    "
+                    >What does he need to do?</span
+                  >
+                </div>
+                <div class="circle" style="bottom: 2%">
+                  <span class="number">4</span>
+                </div>
+              </div>
+            </div>
+            <div tabindex="0" class="page">
+              <div class="inner">
+                <div class="image" data-localize="M05-0">
+                  <img
+                    src="assets/img/14.jpg"
+                    class="inner-page"
+                    alt="Douglas has his left claw up scratching his left horn on his forehead, in a state of confusion. Douglas is looking up with his mouth open, wondering what Grandma told him. The text reads, “So excited in fact, that Douglas forgets all of the healthy hygiene rules his Grandma told him right before he left the house."
+                  />
+                </div>
+
+                <div id="page6">
+                  <span
+                    class="lang font-blackmarker"
+                    style="
+                      font-size: 1vw;
+                      text-align: center;
+                      margin: 0 auto;
+                      width: 29%;
+                      position: absolute;
+                      top: 19%;
+                      left: 2%;
+                      transform: rotate(-14deg);
+                    "
+                    data-localize="M05-1"
+                    >OH NO!</span
+                  >
+
+                  <span
+                    class="lang separate-line"
+                    data-localize="M05-2"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 75%;
+                      position: absolute;
+                      top: 69%;
+                      left: 12.5%;
+                    "
+                    >What healthy hygiene rule did Douglas forget?</span
+                  >
+
+                  <span
+                    class="lang separate-line2"
+                    data-localize="M05-3"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 75%;
+                      position: absolute;
+                      top: 75%;
+                      left: 12.5%;
+                    "
+                    >Why is this rule important?</span
+                  >
+
+                  <span
+                    class="lang separate-line"
+                    data-localize="M05-4"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 75%;
+                      position: absolute;
+                      top: 81%;
+                      left: 12.5%;
+                    "
+                    >What does he need to do?</span
+                  >
+                  <span
+                    class="lang separate-line"
+                    data-localize="M05-5"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 75%;
+                      position: absolute;
+                      top: 87.5%;
+                      left: 12.5%;
+                    "
+                    >What does he need to do?</span
+                  >
+                </div>
+                <div class="circle" style="bottom: 2%">
+                  <span class="number">5</span>
+                </div>
+              </div>
+            </div>
+            <div tabindex="0" class="page">
+              <div class="inner">
+                <div class="image" data-localize="M06-0">
+                  <img src="assets/img/15.jpg" class="inner-page" />
+                </div>
+
+                <div id="page7">
+                  <span
+                    class="lang font-blackmarker"
+                    style="
+                      font-size: 1vw;
+                      text-align: center;
+                      margin: 0 auto;
+                      width: 29%;
+                      position: absolute;
+                      top: 48%;
+                      left: 43%;
+                      transform: rotate(6deg);
+                    "
+                    data-localize="M06-1"
+                    >OH NO!</span
+                  >
+
+                  <span
+                    class="lang separate-line"
+                    data-localize="M06-2"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 75%;
+                      position: absolute;
+                      top: 69%;
+                      left: 12.5%;
+                    "
+                    >What healthy hygiene rule did Douglas forget?</span
+                  >
+
+                  <span
+                    class="lang separate-line2"
+                    data-localize="M06-3"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 75%;
+                      position: absolute;
+                      top: 75%;
+                      left: 12.5%;
+                    "
+                    >Why is this rule important?</span
+                  >
+
+                  <span
+                    class="lang separate-line"
+                    data-localize="M06-4"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 75%;
+                      position: absolute;
+                      top: 81%;
+                      left: 12.5%;
+                    "
+                    >What does he need to do?</span
+                  >
+                  <span
+                    class="lang separate-line"
+                    data-localize="M06-5"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 75%;
+                      position: absolute;
+                      top: 87.5%;
+                      left: 12.5%;
+                    "
+                    >What does he need to do?</span
+                  >
+                </div>
+                <div class="circle" style="bottom: 2%">
+                  <span class="number">6</span>
+                </div>
+              </div>
+            </div>
+            <div tabindex="0" class="page">
+              <div class="inner">
+                <div class="image" data-localize="M07-0">
+                  <img src="assets/img/16.jpg" class="inner-page" />
+                </div>
+                <div id="page8">
+                  <span
+                    class="lang font-blackmarker"
+                    style="
+                      font-size: 1vw;
+                      text-align: center;
+                      margin: 0 auto;
+                      width: 32%;
+                      position: absolute;
+                      top: 14%;
+                      left: 37%;
+                    "
+                    data-localize="M07-1"
+                    >OH NO!</span
+                  >
+
+                  <span
+                    class="lang separate-line"
+                    data-localize="M07-2"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 75%;
+                      position: absolute;
+                      top: 69%;
+                      left: 12.5%;
+                    "
+                    >What healthy hygiene rule did Douglas forget?</span
+                  >
+
+                  <span
+                    class="lang separate-line2"
+                    data-localize="M07-3"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 75%;
+                      position: absolute;
+                      top: 75%;
+                      left: 12.5%;
+                    "
+                    >Why is this rule important?</span
+                  >
+
+                  <span
+                    class="lang separate-line"
+                    data-localize="M07-4"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 75%;
+                      position: absolute;
+                      top: 81%;
+                      left: 12.5%;
+                    "
+                    >What does he need to do?</span
+                  >
+                  <span
+                    class="lang separate-line"
+                    data-localize="M07-5"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 75%;
+                      position: absolute;
+                      top: 87.5%;
+                      left: 12.5%;
+                    "
+                    >What does he need to do?</span
+                  >
+                </div>
+                <div class="circle" style="bottom: 2%">
+                  <span class="number">7</span>
+                </div>
+              </div>
+            </div>
+            <div tabindex="0" class="page">
+              <div class="inner">
+                <div class="image" data-localize="M08-0">
+                  <img src="assets/img/17.jpg" class="inner-page" />
+                </div>
+
+                <div id="page9">
+                  <span
+                    class="lang font-blackmarker"
+                    style="
+                      font-size: 1vw;
+                      text-align: center;
+                      margin: 0 auto;
+                      width: 29%;
+                      position: absolute;
+                      top: 24%;
+                      left: 65%;
+                      transform: rotate(5deg);
+                    "
+                    data-localize="M08-1"
+                    >OH NO!</span
+                  >
+
+                  <span
+                    class="lang separate-line"
+                    data-localize="M08-2"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 75%;
+                      position: absolute;
+                      top: 69%;
+                      left: 12.5%;
+                    "
+                    >What healthy hygiene rule did Douglas forget?</span
+                  >
+
+                  <span
+                    class="lang separate-line2"
+                    data-localize="M08-3"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 75%;
+                      position: absolute;
+                      top: 75%;
+                      left: 12.5%;
+                    "
+                    >Why is this rule important?</span
+                  >
+
+                  <span
+                    class="lang separate-line"
+                    data-localize="M08-4"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 75%;
+                      position: absolute;
+                      top: 81%;
+                      left: 12.5%;
+                    "
+                    >What does he need to do?</span
+                  >
+                  <span
+                    class="lang separate-line"
+                    data-localize="M08-5"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 75%;
+                      position: absolute;
+                      top: 87.5%;
+                      left: 12.5%;
+                    "
+                    >What does he need to do?</span
+                  >
+                </div>
+                <div class="circle" style="bottom: 2%">
+                  <span class="number">8</span>
+                </div>
+              </div>
+            </div>
+            <div tabindex="0" class="page">
+              <div class="inner">
+                <div class="image" data-localize="M09-0">
+                  <img src="assets/img/18.jpg" class="inner-page" />
+                </div>
+                <div id="page10">
+                  <span
+                    class="lang font-blackmarker"
+                    style="
+                      font-size: 1.1vw;
+                      text-align: center;
+                      margin: 0 auto;
+                      width: 49%;
+                      position: absolute;
+                      top: 16%;
+                      left: 26.5%;
+                    "
+                    data-localize="M09-1"
+                    >OH NO!</span
+                  >
+
+                  <span
+                    class="lang separate-line"
+                    data-localize="M09-2"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 75%;
+                      position: absolute;
+                      top: 69%;
+                      left: 12.5%;
+                    "
+                    >What healthy hygiene rule did Douglas forget?</span
+                  >
+
+                  <span
+                    class="lang separate-line2"
+                    data-localize="M09-3"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 75%;
+                      position: absolute;
+                      top: 75%;
+                      left: 12.5%;
+                    "
+                    >Why is this rule important?</span
+                  >
+
+                  <span
+                    class="lang separate-line"
+                    data-localize="M09-4"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 75%;
+                      position: absolute;
+                      top: 81%;
+                      left: 12.5%;
+                    "
+                    >What does he need to do?</span
+                  >
+                  <span
+                    class="lang separate-line"
+                    data-localize="M09-5"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 75%;
+                      position: absolute;
+                      top: 87.5%;
+                      left: 12.5%;
+                    "
+                    >What does he need to do?</span
+                  >
+                </div>
+                <div class="circle" style="bottom: 2%">
+                  <span class="number">9</span>
+                </div>
+              </div>
+            </div>
+            <div tabindex="0" class="page">
+              <div class="inner">
+                <div class="image" data-localize="M010-0">
+                  <img src="assets/img/19.jpg" class="inner-page" />
+                </div>
+                <div id="page9">
+                  <span
+                    class="lang separate-line"
+                    data-localize="M010-1"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 75%;
+                      position: absolute;
+                      top: 69%;
+                      left: 12.5%;
+                    "
+                    >What healthy hygiene rule did Douglas forget?</span
+                  >
+
+                  <span
+                    class="lang separate-line2"
+                    data-localize="M010-2"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 75%;
+                      position: absolute;
+                      top: 75%;
+                      left: 12.5%;
+                    "
+                    >Why is this rule important?</span
+                  >
+
+                  <span
+                    class="lang separate-line"
+                    data-localize="M010-3"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 75%;
+                      position: absolute;
+                      top: 81%;
+                      left: 12.5%;
+                    "
+                    >What does he need to do?</span
+                  >
+                  <span
+                    class="lang separate-line"
+                    data-localize="M010-4"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 75%;
+                      position: absolute;
+                      top: 87.5%;
+                      left: 12.5%;
+                    "
+                    >What does he need to do?</span
+                  >
+                </div>
+                <div class="circle" style="bottom: 2%">
+                  <span class="number">10</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="page">
+              <div class="inner">
+                <div class="image" data-localize="ACT1PAGE">
+                  <img src="assets/img/18.jpg" class="inner-page" />
+                </div>
+                <div id="page10">
+                  <span
+                    class="lang font-blackmarker"
+                    style="
+                      font-size: 2.5vw;
+                      text-align: center;
+                      margin: 0 auto;
+                      width: 82%;
+                      position: absolute;
+                      top: 3%;
+                      left: 8%;
+                    "
+                    data-localize="dragPage1"
+                    >THESE ARE MY TOOLS</span
+                  >
+
+                  <span
+                    class="lang separate-line"
+                    data-localize="dragPage2"
+                    style="
+                      text-align: center;
+                      font-size: 1.2vw;
+                      margin: 0 auto;
+                      width: 75%;
+                      position: absolute;
+                      top: 11%;
+                      left: 11.5%;
+                      font-weight: bold;
+                    "
+                    >Place each tool name into the correct box to match the
+                    picture.</span
+                  >
+                  <span
+                    class="lang separate-line"
+                    data-localize="dragPage3"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 75%;
+                      position: absolute;
+                      top: 54%;
+                      left: -9.5%;
+                    "
+                    >This is my</span
+                  >
+                  <span
+                    class="lang separate-line"
+                    data-localize="dragPage3"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 76%;
+                      position: absolute;
+                      top: 54%;
+                      left: 32.5%;
+                    "
+                    >This is my</span
+                  >
+                  <span
+                    class="lang separate-line"
+                    data-localize="dragPage3"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 75%;
+                      position: absolute;
+                      top: 83%;
+                      left: -9.5%;
+                    "
+                    >This is my</span
+                  >
+                  <span
+                    class="lang separate-line"
+                    data-localize="dragPage3"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 75%;
+                      position: absolute;
+                      top: 83%;
+                      left: 32.5%;
+                    "
+                    >This is my</span
+                  >
+                </div>
+
+                <div id="dropA" class="drop-layer" data-group="ab"></div>
+              </div>
+            </div>
+
+            <div class="page">
+              <div class="inner">
+                <div class="image" data-localize="ACT2PAGE">
+                  <img src="assets/img/19.jpg" class="inner-page" />
+                </div>
+                <div id="page11">
+                  <span
+                    class="lang separate-line"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 76%;
+                      position: absolute;
+                      top: 23%;
+                      left: -12.5%;
+                    "
+                    data-localize="dragPage3"
+                    >This is my</span
+                  >
+
+                  <span
+                    class="lang separate-line"
+                    data-localize="dragPage3"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 76%;
+                      position: absolute;
+                      top: 23%;
+                      left: 31.5%;
+                    "
+                    >This is my</span
+                  >
+                  <span
+                    class="lang separate-line"
+                    data-localize="dragPage3"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 75%;
+                      position: absolute;
+                      top: 54%;
+                      left: -9.5%;
+                    "
+                    >This is my</span
+                  >
+                  <span
+                    class="lang separate-line"
+                    data-localize="dragPage3"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 76%;
+                      position: absolute;
+                      top: 53%;
+                      left: 34.5%;
+                    "
+                    >This is my</span
+                  >
+                  <span
+                    class="lang separate-line"
+                    data-localize="dragPage3"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 75%;
+                      position: absolute;
+                      top: 83%;
+                      left: -9.5%;
+                    "
+                    >This is my</span
+                  >
+                  <span
+                    class="lang separate-line"
+                    data-localize="dragPage3"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 75%;
+                      position: absolute;
+                      top: 84%;
+                      left: 32.5%;
+                    "
+                    >This is my</span
+                  >
+                </div>
+                <div id="dropB" class="drop-layer" data-group="ab"></div>
+              </div>
+            </div>
+            <div class="page">
+              <div class="inner">
+                <div class="image" data-localize="ACT3PAGE">
+                  <img src="assets/img/18.jpg" class="inner-page" />
+                </div>
+                <div id="page12">
+                  <span
+                    class="lang font-blackmarker"
+                    style="
+                      font-size: 2.5vw;
+                      text-align: center;
+                      margin: 0 auto;
+                      width: 82%;
+                      position: absolute;
+                      top: 3%;
+                      left: 8%;
+                    "
+                    data-localize="dragPage4"
+                    >MY FIVE SENSES ITEMS</span
+                  >
+
+                  <span
+                    class="lang separate-line"
+                    data-localize="dragPage5"
+                    style="
+                      text-align: center;
+                      font-size: 1.2vw;
+                      margin: 0 auto;
+                      width: 75%;
+                      position: absolute;
+                      top: 11%;
+                      left: 11.5%;
+                      font-weight: bold;
+                    "
+                    >Place each item under the correct sense in the chart on the
+                    next page.</span
+                  >
+                </div>
+                <div id="dropC" class="drop-layer" data-group="cd"></div>
+              </div>
+            </div>
+
+            <div class="page">
+              <div class="inner">
+                <div class="image" data-localize="ACT4PAGE">
+                  <img src="assets/img/19.jpg" class="inner-page" />
+                </div>
+                <div id="page13">
+                  <span
+                    class="lang font-blackmarker"
+                    style="
+                      font-size: 2.5vw;
+                      text-align: center;
+                      margin: 0 auto;
+                      width: 82%;
+                      position: absolute;
+                      top: 3%;
+                      left: 8%;
+                    "
+                    data-localize="dragPage6"
+                    >MY FIVE SENSES CHART</span
+                  >
+
+                  <span
+                    class="lang separate-line"
+                    data-localize="dragPage7"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 8%;
+                      position: absolute;
+                      top: 13%;
+                      left: 12.5%;
+                      font-weight: bold;
+                    "
+                    >I can see</span
+                  >
+                  <span
+                    class="lang separate-line"
+                    data-localize="dragPage8"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 8%;
+                      position: absolute;
+                      top: 13%;
+                      left: 29.5%;
+                      font-weight: bold;
+                    "
+                    >I can hear</span
+                  >
+                  <span
+                    class="lang separate-line"
+                    data-localize="dragPage9"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 8%;
+                      position: absolute;
+                      top: 13%;
+                      left: 45.5%;
+                      font-weight: bold;
+                    "
+                    >I can touch</span
+                  >
+                  <span
+                    class="lang separate-line"
+                    data-localize="dragPage10"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 8%;
+                      position: absolute;
+                      top: 13%;
+                      left: 62.5%;
+                      font-weight: bold;
+                    "
+                    >I can taste</span
+                  >
+                  <span
+                    class="lang separate-line"
+                    data-localize="dragPage11"
+                    style="
+                      text-align: center;
+                      font-size: 1vw;
+                      margin: 0 auto;
+                      width: 8%;
+                      position: absolute;
+                      top: 13%;
+                      left: 78%;
+                      font-weight: bold;
+                    "
+                    >I can smell</span
+                  >
+                </div>
+                <div id="dropD" class="drop-layer" data-group="cd"></div>
+              </div>
+            </div>
+            <div tabindex="0" class="page">
+              <div class="inner">
+                <div class="image" data-localize="M00-Back">
+                  <img src="assets/img/136.jpg" class="inner-page" />
+                </div>
+                <div class="drop-layer" data-drop="field"></div>
+              </div>
+            </div>
+          </div>
+          <!-- <img src="./assets/img/Turnpage-icon.svg" style="
+          width: 4%;
+          height: 5%;
+          position: relative;
+          margin-left: 2em;
+      "> -->
+
+          <!-- <nav id="navigators">
+            <button id="prev-page" onclick="pagePrevious()">
+              <img
+                src="./assets/img/Turnpage-icon.svg"
+                style="margin-right: 10%; transform: scaleX(-1)"
+              />
+            </button>
+            <button id="next-page" onclick="pageNext()">
+              <img src="./assets/img/Turnpage-icon.svg" />
+            </button>
+          </nav> -->
+        </div>
+
+        <nav id="page-turners">
+          <div
+            class="flex"
+            style="justify-content: space-between; flex-direction: row-reverse"
+            tabindex="-1"
+          >
+            <button
+              class="turn-button aria"
+              onclick="pageNext()"
+              style="cursor: pointer"
+              data-localize="aria-next-page"
+            >
+              <img
+                class="turn-page"
+                src="./assets/img/arrow-turnpage.svg"
+                role="presentation"
+              />
+            </button>
+            <button
+              class="turn-button aria"
+              onclick="pagePrevious()"
+              style="visibility: hidden; cursor: pointer"
+              data-localize="aria-previous-page"
+            >
+              <img
+                class="turn-page"
+                style="transform: scaleX(-1)"
+                src="./assets/img/arrow-turnpage.svg"
+                role="presentation"
+              />
+            </button>
+          </div>
+        </nav>
+      </div>
+
+      <!-- <div class="toc-container" style="background: blue"></div> -->
+    </main>
+
+    <svg width="0" height="0" display="none" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="icon-page-next" viewBox="0 0 24 24">
+        <path d="M4 1h6l10 11-10 11H4l10-11z" />
+      </symbol>
+      <symbol id="icon-page-prev" viewBox="0 0 24 24">
+        <path d="M14 1h6L10 12l10 11h-6L4 12z" />
+      </symbol>
+    </svg>
+
+    <script type="text/javascript">
+      // Create the flipbook
+      // const pageTurn = document.getElementById("page-turners");
+      let w = $(window).width();
+      let availableHeight = $(window).height() - 85 - 60;
+      /*let availableHeight =
+        $(window).height() -
+        document.querySelector(".ui__header").offsetHeight * 1.4 -
+        document.querySelector("#page-turners").offsetHeight; */
+      let aspectRatio = 0.6363;
+
+      let bookHeight = availableHeight;
+      let bookWidth = bookHeight / aspectRatio;
+
+      if (bookWidth > w) {
+        bookWidth = w;
+        bookHeight = bookWidth * aspectRatio;
+      }
+
+      // pageTurn.style.width = bookWidth;
+
+      $(".flipbook").turn({
+        // Width
+
+        width: bookWidth,
+
+        // Height
+
+        height: bookHeight,
+
+        // Elevation
+
+        // Enable gradients
+        gradients: true,
+
+        // autoCenter: true,
+        // Hardware Acceleration
+      });
+
+      // Button to go to the next page
+      function pageNext() {
+        $(".flipbook").turn("next");
+      }
+
+      // Button to go to the previous page
+      function pagePrevious() {
+        $(".flipbook").turn("previous");
+      }
+
+      jQuery.event.add(window, "resize", resizeFrame);
+
+      function disableScroll() {
+        window.scrollTo(0, 0);
+      }
+
+      function preventScrollOnKeys(event) {
+        const keysToPrevent = [
+          "ArrowUp",
+          "ArrowDown",
+          "PageUp",
+          "PageDown",
+          "Home",
+          "End",
+        ];
+
+        if (keysToPrevent.includes(event.key)) {
+          event.preventDefault();
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        window.addEventListener("scroll", disableScroll);
+        document.addEventListener("keydown", preventScrollOnKeys);
+      });
+
+      function resizeFrame() {
+        let w = $(window).width();
+        //let availableHeight = $(window).height() - 85 - 60;
+        let availableHeight =
+          $(window).height() -
+          document.querySelector(".ui__header").offsetHeight * 1.4 -
+          document.querySelector("#page-turners").offsetHeight;
+        let aspectRatio = 0.6363;
+
+        let bookHeight = availableHeight;
+        let bookWidth = bookHeight / aspectRatio;
+
+        if (bookWidth > w) {
+          bookWidth = w;
+          bookHeight =
+            bookWidth * aspectRatio -
+            document.querySelector(".ui__header").offsetHeight * 1.4 -
+            document.querySelector("#page-turners").offsetHeight;
+        }
+
+        // if (w <= 1300) {
+
+        $(".flipbook").turn("size", bookWidth, bookHeight);
+        // pageTurn.style.width = bookWidth;
+        // }
+        //  else {
+        //   $(".flipbook").turn("size", "1200", "750");
+        // }
+
+        // if (w > 1200 && w <= 1300) {
+        //   $(".flipbook").turn("size", "1175", "700");
+        // } else if (w > 1100 && w <= 1200) {
+        //   $(".flipbook").turn("size", "1075", "640");
+        // } else if (w > 1000 && w <= 1100) {
+        //   $(".flipbook").turn("size", "975", "580");
+        // } else if (w > 900 && w <= 1000) {
+        //   $(".flipbook").turn("size", "875", "520");
+        // } else if (w > 800 && w <= 900) {
+        //   $(".flipbook").turn("size", "775", "460");
+        // } else if (w > 700 && w <= 800) {
+        //   $(".flipbook").turn("size", "675", "400");
+        // } else if (w > 600 && w <= 700) {
+        //   $(".flipbook").turn("size", "575", "340");
+        // } else if (w > 500 && w <= 600) {
+        //   $(".flipbook").turn("size", "475", "280");
+        // } else if (w > 400 && w <= 500) {
+        //   $(".flipbook").turn("size", "375", "220");
+        // } else if (w > 300 && w <= 400) {
+        //   $(".flipbook").turn("size", "275", "160");
+        // } else {
+        //   $(".flipbook").turn("size", "1200", "750");
+        // }
+      }
+
+      // console.log($(".flipbook").turn("page"));
+
+      $(".flipbook").bind("turning", function (event, page, obj) {
+        const pageTurners = document.getElementsByClassName("turn-button");
+        const totalPages = $(".flipbook").turn("pages");
+        // console.log(pageTurners);
+        //console.log("Page" + page);
+
+        //console.log($(".flipbook").turn("pages"));
+        // if (page == 1) {
+        //   pageTurners[0].style.visibility = "hidden";
+        //   pageTurners[1].style.visibility = "visible";
+        // } else if (page > 1 && page < totalPages) {
+        //   pageTurners[0].style.visibility = "visible";
+        //   pageTurners[1].style.visibility = "visible";
+        // } else {
+        //   pageTurners[1].style.visibility = "hidden";
+        //   pageTurners[0].style.visibility = "visible";
+        // }
+
+        if (page == 1) {
+          pageTurners[1].style.visibility = "hidden";
+          pageTurners[0].style.visibility = "visible";
+        } else if (page > 1 && page < totalPages) {
+          pageTurners[1].style.visibility = "visible";
+          pageTurners[0].style.visibility = "visible";
+        } else {
+          pageTurners[0].style.visibility = "hidden";
+          pageTurners[1].style.visibility = "visible";
+        }
+      });
+
+      $(".flipbook").bind("turned", function (event, page, obj) {
+        document
+          .querySelector(`[page='${page}']`)
+          .querySelector(".page")
+          .focus();
+      });
+    </script>
+    <script>
+      (() => {
+        const dropA = document.getElementById("dropA");
+        const dropB = document.getElementById("dropB");
+        const dropC = document.getElementById("dropC");
+        const dropD = document.getElementById("dropD");
+
+        function resolveDropLayerAt(x, y) {
+          const under = document.elementFromPoint(x, y);
+          const inner = under && under.closest(".page .inner");
+          return (inner && inner.querySelector(".drop-layer")) || null;
+        }
+
+        // Lock element width/height in px while dragging; convert back to % on drop.
+        function enableDragPercent(el, allowedSet) {
+          let originLayer = null,
+            offX = 0,
+            offY = 0,
+            wpx = 0,
+            hpx = 0;
+
+          el.addEventListener("pointerdown", (e) => {
+            e.preventDefault();
+            el.style.touchAction = "none";
+            el.setPointerCapture?.(e.pointerId);
+
+            originLayer = el.parentElement;
+
+            const r = el.getBoundingClientRect();
+            wpx = r.width;
+            hpx = r.height;
+            offX = e.clientX - r.left;
+            offY = e.clientY - r.top;
+
+            el.classList.add("dragging");
+            document.body.appendChild(el);
+            el.style.width = wpx + "px";
+            el.style.height = hpx + "px";
+            el.style.left = e.clientX - offX + "px";
+            el.style.top = e.clientY - offY + "px";
+
+            const move = (ev) => {
+              el.style.left = ev.clientX - offX + "px";
+              el.style.top = ev.clientY - offY + "px";
+            };
+            const up = (ev) => {
+              el.releasePointerCapture?.(e.pointerId);
+              document.removeEventListener("pointermove", move, true);
+              document.removeEventListener("pointerup", up, true);
+
+              const target = resolveDropLayerAt(ev.clientX, ev.clientY);
+              const allowed = allowedSet || new Set([originLayer]);
+              const finalLayer =
+                target && allowed.has(target) ? target : originLayer;
+
+              const rect = finalLayer.getBoundingClientRect();
+              const leftPx = Math.max(
+                0,
+                Math.min(rect.width - wpx, ev.clientX - rect.left - offX)
+              );
+              const topPx = Math.max(
+                0,
+                Math.min(rect.height - hpx, ev.clientY - rect.top - offY)
+              );
+              const leftPct = (leftPx / rect.width) * 100;
+              const topPct = (topPx / rect.height) * 100;
+
+              finalLayer.appendChild(el);
+              el.classList.remove("dragging");
+              el.style.removeProperty("width");
+              el.style.removeProperty("height");
+              el.style.left = leftPct.toFixed(3) + "%";
+              el.style.top = topPct.toFixed(3) + "%";
+            };
+
+            document.addEventListener("pointermove", move, true);
+            document.addEventListener("pointerup", up, true);
+          });
+        }
+
+        // Page A and B
+        if (dropA) {
+          const ALLOWED_AB = dropB ? new Set([dropA, dropB]) : new Set([dropA]);
+
+          // 4 columns, a bit lower
+          placeWordColumns(
+            dropA,
+            [
+              { x: 6, items: ["microscope", "hammer", "notebook"] },
+              { x: 28, items: ["shovel", "lab coat", "camera"] },
+              { x: 50, items: ["safety glasses", "magnifying glass"] },
+              { x: 72, items: ["thermometer", "telescope"] },
+            ],
+            {
+              startY: 20, // from top
+              rowGap: 7, // vertical gap
+              baseW: 22, // base width
+              maxW: 22, // max width
+            }
+          );
+
+          function placeWordColumns(
+            layer,
+            columns,
+            { startY = 18, rowGap = 7, baseW = 18, maxW = 20 } = {}
+          ) {
+            columns.forEach((col) => {
+              let y = startY;
+              col.items.forEach((text) => {
+                const w = Math.min(maxW, autoWidthFor(text, baseW));
+                const el = document.createElement("div");
+                el.className = "word-chip";
+
+                const parts = text.trim().split(/\s+/);
+                if (parts.length >= 2) {
+                  el.innerHTML = parts[0] + "<br>" + parts.slice(1).join(" ");
+                } else {
+                  el.textContent = text;
+                }
+
+                el.style.setProperty("--w", w);
+                el.style.left = col.x + "%";
+                el.style.top = y + "%";
+                layer.appendChild(el);
+                enableDragPercent(el, ALLOWED_AB);
+                y += rowGap;
+              });
+            });
+          }
+
+          function autoWidthFor(text, baseW) {
+            const extra = Math.max(0, text.length - 10) * 0.5;
+            return baseW + extra;
+          }
+        }
+
+        // Page C and D
+        if (dropC) {
+          const LEFT = dropC;
+          const RIGHT = dropD || dropC;
+          const ALLOWED_CD = dropD ? new Set([LEFT, RIGHT]) : new Set([LEFT]);
+
+          const BASE = "./assets/img/Senses Items - Labeled/";
+          const ITEMS_CD = [
+            { src: BASE + "IceCream.jpg" },
+            { src: BASE + "Rain.jpg" },
+            { src: BASE + "Train.jpg" },
+            { src: BASE + "Skunk.jpg" },
+            { src: BASE + "Dog.jpg" },
+            { src: BASE + "Waves.jpg" },
+            { src: BASE + "Drummer.jpg" },
+            { src: BASE + "Sand.jpg" },
+            { src: BASE + "Pizza.jpg" },
+            { src: BASE + "Thorn.jpg" },
+            { src: BASE + "Rose.jpg" },
+            { src: BASE + "Strawberries.jpg" },
+            { src: BASE + "Snow.jpg" },
+            { src: BASE + "Slide.jpg" },
+            { src: BASE + "Cheeseburger.jpg" },
+            { src: BASE + "Horn.jpg" },
+            { src: BASE + "Cookies.jpg" },
+            { src: BASE + "Alarm.jpg" },
+            { src: BASE + "Coffee.jpg" },
+            { src: BASE + "Rainbow.jpg" },
+          ];
+
+          placeGridOnPagePct(LEFT, ITEMS_CD, {
+            cols: 5,
+            startX: 4,
+            startY: 20,
+            gapX: 2.2,
+            gapY: 2.2,
+            tileW: 15,
+            allowed: ALLOWED_CD,
+          });
+
+          function placeGridOnPagePct(
+            layer,
+            items,
+            {
+              cols = 5,
+              startX = 4,
+              startY = 20,
+              gapX = 2.2,
+              gapY = 2.2,
+              tileW = 15,
+              allowed,
+            } = {}
+          ) {
+            items.forEach((it, i) => {
+              const col = i % cols,
+                row = Math.floor(i / cols);
+              const leftPct = startX + col * (tileW + gapX);
+              const topPct = startY + row * (tileW + gapY * 0.8);
+              makeTilePct(it.src, layer, leftPct, topPct, tileW, allowed);
+            });
+          }
+          function makeTilePct(
+            src,
+            parent,
+            leftPct,
+            topPct,
+            widthPct,
+            allowedSet
+          ) {
+            const el = document.createElement("div");
+            el.className = "drag-tile";
+            el.style.setProperty("--w", widthPct);
+            el.style.left = leftPct + "%";
+            el.style.top = topPct + "%";
+            el.innerHTML = `<img src="${src}" alt="" draggable="false">`;
+            el._allowed = allowedSet;
+            parent.appendChild(el);
+            enableDragPercent(el, allowedSet);
+          }
+        }
+      })();
+    </script>
+  </body>
+
+  <script src="./assets/js/main.js"></script>
+  <script src="./assets/js/translate.js"></script>
+</html>
