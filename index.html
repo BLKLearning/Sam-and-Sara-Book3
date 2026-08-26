@@ -1,17 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title class="lang" data-localize="title">OH NO, DOUGLAS!</title>
+    <title class="lang" data-localize="title">Sam and Sara, Lab Safety</title>
     <!-- <meta name="viewport" content="width = 1050, user-scalable = no" /> -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="./assets/css/main.css" />
   </head>
 
   <script type="text/javascript" src="./assets/js/jquery.min.js"></script>
-  <script
-    type="text/javascript"
-    src="./assets/js/modernizr.2.5.3.min.js"
-  ></script>
   <script type="text/javascript" src="./assets/js/turn.js"></script>
 
   <body>
@@ -97,7 +93,12 @@
               </li>
               <li role="none">
                 <button role="menuitem" lang="fr-CA" class="translate" id="fr">
-                  Français
+                  Français niveau 1
+                </button>
+              </li>
+              <li role="none">
+                <button role="menuitem" lang="fr-CA" class="translate" id="fr2">
+                  Français niveau 2
                 </button>
               </li>
             </ul>
@@ -111,800 +112,692 @@
             height="50px"
           />
         </button> -->
-
-          <!-- <nav id="navigators">
-          <button id="prev-page" onclick="pagePrevious()">
-            <svg aria-hidden="true">
-              <use xlink:href="#icon-page-prev"></use>
-            </svg>
-          </button>
-          <button id="next-page" onclick="pageNext()">
-            <svg aria-hidden="true">
-              <use xlink:href="#icon-page-next"></use>
-            </svg>
-          </button>
-        </nav> -->
         </div>
       </div>
     </header>
 
     <main class="ui__main" style="display: none">
       <div class="flipbook-viewport">
-        <div id="drag-palette" aria-label="Drag palette">
-          <div
-            class="drag-token"
-            style="background: #39c5bb"
-            title="Teal square"
-          ></div>
-          <!-- add more tokens if you like -->
-        </div>
         <div class="container">
-          <!-- <img src="./assets/img/Turnpage-icon.svg" style="
-          width: 4%;
-          height: 5%;
-          position: relative;
-          transform: scaleX(-1);
-          margin-right: 2em;
-      "> -->
           <div
             id="maincontent"
             tabindex="-1"
             class="flipbook"
             style="margin-left: auto; margin-right: auto"
           >
-            <div tabindex="0" class="page lang">
-              <div class="inner" style="background: white">
+            <div class="page" tabindex="-1" data-localize-title="title-cover">
+              <div class="inner">
                 <div class="image" data-localize="M00-Title"></div>
-                <div id="page0"></div>
               </div>
             </div>
-
-            <!-- PAGE 1 -->
-            <div tabindex="0" class="page lang">
-              <div class="inner" style="background: white">
+            <div class="page" tabindex="0" data-localize-title="title-inside">
+              <div class="inner">
+                <div class="image" data-localize="M00-Inside"></div>
+              </div>
+            </div>
+            <div class="page" tabindex="0" data-localize-title="title-glossary">
+              <div class="inner">
+                <div class="image" data-localize="glossary-page"></div>
+                <h2 class="lang adjustabletext glossary-heading" data-localize="glossary"></h2>
+                <div class="glossary-list adjustabletext">
+                  <div class="lang glossary-word" data-localize="glossary-1"></div>
+                  <div class="lang glossary-def" data-localize="glossary-1-def"></div>
+                  <div class="lang glossary-word" data-localize="glossary-2"></div>
+                  <div class="lang glossary-def" data-localize="glossary-2-def"></div>
+                  <div class="lang glossary-word" data-localize="glossary-3"></div>
+                  <div class="lang glossary-def" data-localize="glossary-3-def"></div>
+                  <div class="lang glossary-word" data-localize="glossary-4"></div>
+                  <div class="lang glossary-def" data-localize="glossary-4-def"></div>
+                  <div class="lang glossary-word" data-localize="glossary-5"></div>
+                  <div class="lang glossary-def" data-localize="glossary-5-def"></div>
+                  <div class="lang glossary-word" data-localize="glossary-6"></div>
+                  <div class="lang glossary-def" data-localize="glossary-6-def"></div>
+                  <div class="lang glossary-word" data-localize="glossary-7"></div>
+                  <div class="lang glossary-def" data-localize="glossary-7-def"></div>
+                  <div class="lang glossary-word" data-localize="glossary-8"></div>
+                  <div class="lang glossary-def" data-localize="glossary-8-def"></div>
+                </div>
+              </div>
+            </div>
+            <div class="page" tabindex="0" data-localize-title="title-pg1-2">
+              <div class="inner">
                 <div class="image" data-localize="M01-0"></div>
-                <div id="page1">
-                  <!-- (No text lines for M01 in your JSON) -->
-                </div>
-                <div class="circle" style="bottom: 2%">
-                  <span class="number">1</span>
-                </div>
               </div>
             </div>
-
-            <!-- PAGE 2 -->
-            <div tabindex="0" class="page lang">
-              <div class="inner" style="background: white">
+            <div class="page" tabindex="0" data-localize-title="title-pg1-2">
+              <div class="inner">
                 <div class="image" data-localize="M02-0"></div>
-                <div id="page2">
-                  <span
-                    class="lang"
-                    data-localize="M04-1"
-                    style="
-                      text-align: center;
-                      font-size: 2.5vw;
-                      margin: 0 auto;
-                      width: 75%;
-                      position: absolute;
-                      top: 34%;
-                      left: 12.5%;
-                      font-weight: bold;
-                      font-weight: bold;
-                    "
-                  ></span>
-                  <span
-                    class="lang"
-                    data-localize="M04-2"
-                    style="
-                      text-align: center;
-                      font-size: 2.5vw;
-                      margin: 0 auto;
-                      width: 75%;
-                      position: absolute;
-                      top: 51%;
-                      left: 12.5%;
-                      font-weight: bold;
-                      font-weight: bold;
-                    "
-                  ></span>
+                <button
+                  type="button"
+                  class="speak aria"
+                  data-page="2"
+                  data-localize="aria-read-text"
+                  aria-pressed="false"
+                  onclick="playStory(this)"
+                ></button>
+                <div class="story-text adjustabletext">
+                  <span class="lang" data-localize="M04-1"></span>
+                  <span class="lang" data-localize="M04-2"></span>
+                  <span class="lang" data-localize="M04-3"></span>
                 </div>
-                <div class="circle" style="bottom: 2%">
-                  <span class="number">2</span>
-                </div>
+                <p class="page-number" aria-hidden="true">2</p>
               </div>
             </div>
-
-            <!-- PAGE 3 -->
-            <div tabindex="0" class="page">
+            <div class="page" tabindex="0" data-localize-title="title-pg3-4">
               <div class="inner">
                 <div class="image" data-localize="M03-0"></div>
-                <div id="page3"></div>
-                <div class="circle" style="bottom: 2%">
-                  <span class="number">3</span>
-                </div>
               </div>
             </div>
-
-            <!-- PAGE 4 -->
-            <div tabindex="0" class="page lang">
-              <div class="inner" style="background: white">
+            <div class="page" tabindex="0" data-localize-title="title-pg3-4">
+              <div class="inner">
                 <div class="image" data-localize="M04-0"></div>
-                <div id="page4">
-                  <span
-                    class="lang"
-                    data-localize="M06-1"
-                    style="
-                      text-align: center;
-                      font-size: 2vw;
-                      margin: 0 auto;
-                      width: 75%;
-                      position: absolute;
-                      top: 23%;
-                      left: 12.5%;
-                      font-weight: bold;
-                    "
-                  ></span>
-                  <span
-                    class="lang"
-                    data-localize="M06-2"
-                    style="
-                      text-align: center;
-                      font-size: 2vw;
-                      margin: 0 auto;
-                      width: 75%;
-                      position: absolute;
-                      top: 68%;
-                      left: 12.5%;
-                      font-weight: bold;
-                    "
-                  ></span>
+                <button
+                  type="button"
+                  class="speak aria"
+                  data-page="4"
+                  data-localize="aria-read-text"
+                  aria-pressed="false"
+                  onclick="playStory(this)"
+                ></button>
+                <div class="story-text adjustabletext">
+                  <span class="lang" data-localize="M06-1"></span>
+                  <span class="lang" data-localize="M06-2"></span>
+                  <span class="lang" data-localize="M06-3"></span>
                 </div>
-                <div class="circle" style="bottom: 2%">
-                  <span class="number">4</span>
-                </div>
+                <p class="page-number" aria-hidden="true">4</p>
               </div>
             </div>
-
-            <!-- PAGE 5 -->
-            <div tabindex="0" class="page">
+            <div class="page" tabindex="0" data-localize-title="title-pg5-6">
               <div class="inner">
                 <div class="image" data-localize="M05-0"></div>
-                <div id="page5"></div>
-                <div class="circle" style="bottom: 2%">
-                  <span class="number">5</span>
-                </div>
               </div>
             </div>
-
-            <!-- PAGE 6 -->
-            <div tabindex="0" class="page lang">
-              <div class="inner" style="background: white">
+            <div class="page" tabindex="0" data-localize-title="title-pg5-6">
+              <div class="inner">
                 <div class="image" data-localize="M06-0"></div>
-                <div id="page6">
-                  <span
-                    class="lang"
-                    data-localize="M08-1"
-                    style="
-                      text-align: center;
-                      font-size: 2vw;
-                      margin: 0 auto;
-                      width: 75%;
-                      position: absolute;
-                      top: 25%;
-                      left: 12.5%;
-                      font-weight: bold;
-                    "
-                  ></span>
-                  <span
-                    class="lang"
-                    data-localize="M08-2"
-                    style="
-                      text-align: center;
-                      font-size: 2vw;
-                      margin: 0 auto;
-                      width: 75%;
-                      position: absolute;
-                      top: 58%;
-                      left: 12.5%;
-                      font-weight: bold;
-                    "
-                  ></span>
+                <button
+                  type="button"
+                  class="speak aria"
+                  data-page="6"
+                  data-localize="aria-read-text"
+                  aria-pressed="false"
+                  onclick="playStory(this)"
+                ></button>
+                <div class="story-text adjustabletext">
+                  <span class="lang" data-localize="M08-1"></span>
+                  <span class="lang" data-localize="M08-2"></span>
+                  <span class="lang" data-localize="M08-3"></span>
                 </div>
-                <div class="circle" style="bottom: 2%">
-                  <span class="number">6</span>
-                </div>
+                <p class="page-number" aria-hidden="true">6</p>
               </div>
             </div>
-
-            <!-- PAGE 7 -->
-            <div tabindex="0" class="page">
+            <div class="page" tabindex="0" data-localize-title="title-pg7-8">
               <div class="inner">
                 <div class="image" data-localize="M07-0"></div>
-                <div id="page7"></div>
-                <div class="circle" style="bottom: 2%">
-                  <span class="number">7</span>
-                </div>
               </div>
             </div>
-
-            <!-- PAGE 8 -->
-            <div tabindex="0" class="page lang">
-              <div class="inner" style="background: white">
+            <div class="page" tabindex="0" data-localize-title="title-pg7-8">
+              <div class="inner">
                 <div class="image" data-localize="M08-0"></div>
-                <div id="page8">
-                  <span
-                    class="lang"
-                    data-localize="M10-1"
-                    style="
-                      text-align: center;
-                      font-size: 2vw;
-                      margin: 0 auto;
-                      width: 75%;
-                      position: absolute;
-                      top: 29%;
-                      left: 12.5%;
-                      font-weight: bold;
-                    "
-                  ></span>
+                <button
+                  type="button"
+                  class="speak aria"
+                  data-page="8"
+                  data-localize="aria-read-text"
+                  aria-pressed="false"
+                  onclick="playStory(this)"
+                ></button>
+                <div class="story-text adjustabletext">
+                  <span class="lang" data-localize="M10-1"></span>
+                  <span class="lang" data-localize="M10-2"></span>
+                  <span class="lang" data-localize="M10-3"></span>
                 </div>
-                <div class="circle" style="bottom: 2%">
-                  <span class="number">8</span>
-                </div>
+                <p class="page-number" aria-hidden="true">8</p>
               </div>
             </div>
-
-            <!-- PAGE 9 -->
-            <div tabindex="0" class="page">
+            <div class="page" tabindex="0" data-localize-title="title-pg9-10">
               <div class="inner">
                 <div class="image" data-localize="M09-0"></div>
-                <div id="page9"></div>
-                <div class="circle" style="bottom: 2%">
-                  <span class="number">9</span>
-                </div>
               </div>
             </div>
-
-            <!-- PAGE 10 -->
-            <div tabindex="0" class="page lang">
-              <div class="inner" style="background: white">
+            <div class="page" tabindex="0" data-localize-title="title-pg9-10">
+              <div class="inner">
                 <div class="image" data-localize="M10-0"></div>
-                <div id="page10">
-                  <span
-                    class="lang"
-                    data-localize="M12-1"
-                    style="
-                      text-align: center;
-                      font-size: 2vw;
-                      margin: 0 auto;
-                      width: 75%;
-                      position: absolute;
-                      top: 24%;
-                      left: 12.5%;
-                      font-weight: bold;
-                    "
-                  ></span>
+                <button
+                  type="button"
+                  class="speak aria"
+                  data-page="10"
+                  data-localize="aria-read-text"
+                  aria-pressed="false"
+                  onclick="playStory(this)"
+                ></button>
+                <div class="story-text adjustabletext">
+                  <span class="lang" data-localize="M12-1"></span>
+                  <span class="lang" data-localize="M12-2"></span>
+                  <span class="lang" data-localize="M12-3"></span>
                 </div>
-                <div class="circle" style="bottom: 2%">
-                  <span class="number">10</span>
-                </div>
+                <p class="page-number" aria-hidden="true">10</p>
               </div>
             </div>
-
-            <!-- PAGE 11 -->
-            <div tabindex="0" class="page">
+            <div class="page" tabindex="0" data-localize-title="title-pg11-12">
               <div class="inner">
                 <div class="image" data-localize="M11-0"></div>
-                <div id="page11"></div>
-                <div class="circle" style="bottom: 2%">
-                  <span class="number">11</span>
-                </div>
               </div>
             </div>
-
-            <!-- PAGE 12 -->
-            <div tabindex="0" class="page lang">
-              <div class="inner" style="background: white">
+            <div class="page" tabindex="0" data-localize-title="title-pg11-12">
+              <div class="inner">
                 <div class="image" data-localize="M12-0"></div>
-                <div id="page12">
-                  <span
-                    class="lang"
-                    data-localize="M14-1"
-                    style="
-                      text-align: center;
-                      font-size: 2vw;
-                      margin: 0 auto;
-                      width: 75%;
-                      position: absolute;
-                      top: 21%;
-                      left: 12.5%;
-                      font-weight: bold;
-                    "
-                  ></span>
-                  <span
-                    class="lang"
-                    data-localize="M14-2"
-                    style="
-                      text-align: center;
-                      font-size: 2vw;
-                      margin: 0 auto;
-                      width: 75%;
-                      position: absolute;
-                      top: 55%;
-                      left: 12.5%;
-                      font-weight: bold;
-                    "
-                  ></span>
+                <button
+                  type="button"
+                  class="speak aria"
+                  data-page="12"
+                  data-localize="aria-read-text"
+                  aria-pressed="false"
+                  onclick="playStory(this)"
+                ></button>
+                <div class="story-text adjustabletext">
+                  <span class="lang" data-localize="M14-1"></span>
+                  <span class="lang" data-localize="M14-2"></span>
+                  <span class="lang" data-localize="M14-3"></span>
                 </div>
-                <div class="circle" style="bottom: 2%">
-                  <span class="number">12</span>
-                </div>
+                <p class="page-number" aria-hidden="true">12</p>
               </div>
             </div>
-
-            <!-- PAGE 13 -->
-            <div tabindex="0" class="page">
+            <div class="page" tabindex="0" data-localize-title="title-pg13-14">
               <div class="inner">
                 <div class="image" data-localize="M13-0"></div>
-                <div id="page13"></div>
-                <div class="circle" style="bottom: 2%">
-                  <span class="number">13</span>
-                </div>
               </div>
             </div>
-
-            <!-- PAGE 14 -->
-            <div tabindex="0" class="page lang">
-              <div class="inner" style="background: white">
+            <div class="page" tabindex="0" data-localize-title="title-pg13-14">
+              <div class="inner">
                 <div class="image" data-localize="M14-0"></div>
-                <div id="page14">
-                  <span
-                    class="lang"
-                    data-localize="M16-1"
-                    style="
-                      text-align: center;
-                      font-size: 2vw;
-                      margin: 0 auto;
-                      width: 75%;
-                      position: absolute;
-                      top: 38%;
-                      left: 12.5%;
-                      font-weight: bold;
-                    "
-                  ></span>
+                <button
+                  type="button"
+                  class="speak aria"
+                  data-page="14"
+                  data-localize="aria-read-text"
+                  aria-pressed="false"
+                  onclick="playStory(this)"
+                ></button>
+                <div class="story-text adjustabletext">
+                  <span class="lang" data-localize="M16-1"></span>
+                  <span class="lang" data-localize="M16-2"></span>
+                  <span class="lang" data-localize="M16-3"></span>
                 </div>
-                <div class="circle" style="bottom: 2%">
-                  <span class="number">14</span>
-                </div>
+                <p class="page-number" aria-hidden="true">14</p>
               </div>
             </div>
-
-            <!-- PAGE 15 -->
-            <div tabindex="0" class="page">
+            <div class="page" tabindex="0" data-localize-title="title-pg15-16">
               <div class="inner">
                 <div class="image" data-localize="M15-0"></div>
-                <div id="page15"></div>
-                <div class="circle" style="bottom: 2%">
-                  <span class="number">15</span>
-                </div>
               </div>
             </div>
-
-            <!-- PAGE 16 -->
-            <div tabindex="0" class="page lang">
-              <div class="inner" style="background: white">
+            <div class="page" tabindex="0" data-localize-title="title-pg15-16">
+              <div class="inner">
                 <div class="image" data-localize="M16-0"></div>
-                <div id="page16">
-                  <span
-                    class="lang"
-                    data-localize="M18-1"
-                    style="
-                      text-align: center;
-                      font-size: 2vw;
-                      margin: 0 auto;
-                      width: 75%;
-                      position: absolute;
-                      top: 24%;
-                      left: 12.5%;
-                      font-weight: bold;
-                    "
-                  ></span>
-                  <span
-                    class="lang"
-                    data-localize="M18-2"
-                    style="
-                      text-align: center;
-                      font-size: 2vw;
-                      margin: 0 auto;
-                      width: 75%;
-                      position: absolute;
-                      top: 52%;
-                      left: 12.5%;
-                      font-weight: bold;
-                    "
-                  ></span>
+                <button
+                  type="button"
+                  class="speak aria"
+                  data-page="16"
+                  data-localize="aria-read-text"
+                  aria-pressed="false"
+                  onclick="playStory(this)"
+                ></button>
+                <div class="story-text adjustabletext">
+                  <span class="lang" data-localize="M18-1"></span>
+                  <span class="lang" data-localize="M18-2"></span>
+                  <span class="lang" data-localize="M18-3"></span>
                 </div>
-                <div class="circle" style="bottom: 2%">
-                  <span class="number">16</span>
-                </div>
+                <p class="page-number" aria-hidden="true">16</p>
               </div>
             </div>
-
-            <!-- PAGE 17 -->
-            <div tabindex="0" class="page">
+            <div class="page" tabindex="0" data-localize-title="title-pg17-18">
               <div class="inner">
                 <div class="image" data-localize="M17-0"></div>
-                <div id="page17"></div>
-                <div class="circle" style="bottom: 2%">
-                  <span class="number">17</span>
-                </div>
               </div>
             </div>
-
-            <!-- PAGE 18 -->
-            <div tabindex="0" class="page lang">
-              <div class="inner" style="background: white">
+            <div class="page" tabindex="0" data-localize-title="title-pg17-18">
+              <div class="inner">
                 <div class="image" data-localize="M18-0"></div>
-                <div id="page18">
-                  <span
-                    class="lang"
-                    data-localize="M20-1"
-                    style="
-                      text-align: center;
-                      font-size: 2vw;
-                      margin: 0 auto;
-                      width: 75%;
-                      position: absolute;
-                      top: 26%;
-                      left: 12.5%;
-                      font-weight: bold;
-                    "
-                  ></span>
-                  <span
-                    class="lang"
-                    data-localize="M20-2"
-                    style="
-                      text-align: center;
-                      font-size: 2vw;
-                      margin: 0 auto;
-                      width: 75%;
-                      position: absolute;
-                      top: 53%;
-                      left: 12.5%;
-                      font-weight: bold;
-                    "
-                  ></span>
+                <button
+                  type="button"
+                  class="speak aria"
+                  data-page="18"
+                  data-localize="aria-read-text"
+                  aria-pressed="false"
+                  onclick="playStory(this)"
+                ></button>
+                <div class="story-text adjustabletext">
+                  <span class="lang" data-localize="M20-1"></span>
+                  <span class="lang" data-localize="M20-2"></span>
+                  <span class="lang" data-localize="M20-3"></span>
                 </div>
-                <div class="circle" style="bottom: 2%">
-                  <span class="number">18</span>
-                </div>
+                <p class="page-number" aria-hidden="true">18</p>
               </div>
             </div>
-
-            <!-- PAGE 19 -->
-            <div tabindex="0" class="page">
+            <div class="page" tabindex="0" data-localize-title="title-pg19-20">
               <div class="inner">
                 <div class="image" data-localize="M19-0"></div>
-                <div id="page19"></div>
-                <div class="circle" style="bottom: 2%">
-                  <span class="number">19</span>
-                </div>
               </div>
             </div>
-
-            <!-- PAGE 20 -->
-            <div tabindex="0" class="page lang">
-              <div class="inner" style="background: white">
+            <div class="page" tabindex="0" data-localize-title="title-pg19-20">
+              <div class="inner">
                 <div class="image" data-localize="M20-0"></div>
-                <div id="page20">
-                  <span
-                    class="lang"
-                    data-localize="M22-1"
-                    style="
-                      text-align: center;
-                      font-size: 2vw;
-                      margin: 0 auto;
-                      width: 75%;
-                      position: absolute;
-                      top: 28%;
-                      left: 12.5%;
-                      font-weight: bold;
-                    "
-                  ></span>
+                <button
+                  type="button"
+                  class="speak aria"
+                  data-page="20"
+                  data-localize="aria-read-text"
+                  aria-pressed="false"
+                  onclick="playStory(this)"
+                ></button>
+                <div class="story-text adjustabletext">
+                  <span class="lang" data-localize="M22-1"></span>
+                  <span class="lang" data-localize="M22-2"></span>
+                  <span class="lang" data-localize="M22-3"></span>
                 </div>
-                <div class="circle" style="bottom: 2%">
-                  <span class="number">20</span>
-                </div>
+                <p class="page-number" aria-hidden="true">20</p>
               </div>
             </div>
-
-            <div tabindex="0" class="page">
+            <div class="page" tabindex="0" data-localize-title="title-pg21-22">
               <div class="inner">
                 <div class="image" data-localize="M21a-0"></div>
-                <div id="page19"></div>
-                <div class="circle" style="bottom: 2%">
-                  <span class="number">19</span>
-                </div>
               </div>
             </div>
-
-            <div tabindex="0" class="page lang">
-              <div class="inner" style="background: white">
-                <div class="image" data-localize="M20-0"></div>
-                <div id="page20">
-                  <span
-                    class="lang"
-                    data-localize="M24-1"
-                    style="
-                      text-align: center;
-                      font-size: 2vw;
-                      margin: 0 auto;
-                      width: 75%;
-                      position: absolute;
-                      top: 24%;
-                      left: 12.5%;
-                      font-weight: bold;
-                    "
-                  ></span>
-                  <span
-                    class="lang"
-                    data-localize="M24-2"
-                    style="
-                      text-align: center;
-                      font-size: 2vw;
-                      margin: 0 auto;
-                      width: 75%;
-                      position: absolute;
-                      top: 53%;
-                      left: 12.5%;
-                      font-weight: bold;
-                    "
-                  ></span>
+            <div class="page" tabindex="0" data-localize-title="title-pg21-22">
+              <div class="inner">
+                <div class="image" data-localize="M21b-0"></div>
+                <button
+                  type="button"
+                  class="speak aria"
+                  data-page="22"
+                  data-localize="aria-read-text"
+                  aria-pressed="false"
+                  onclick="playStory(this)"
+                ></button>
+                <div class="story-text adjustabletext">
+                  <span class="lang" data-localize="M24-1"></span>
+                  <span class="lang" data-localize="M24-2"></span>
+                  <span class="lang" data-localize="M24-3"></span>
                 </div>
-                <div class="circle" style="bottom: 2%">
-                  <span class="number">20</span>
-                </div>
+                <p class="page-number" aria-hidden="true">22</p>
               </div>
             </div>
-
-            <!-- PAGE 21 -->
-            <div tabindex="0" class="page">
+            <div class="page" tabindex="0" data-localize-title="title-pg23-24">
               <div class="inner">
                 <div class="image" data-localize="M21-0"></div>
-                <div id="page21"></div>
-                <div class="circle" style="bottom: 2%">
-                  <span class="number">21</span>
-                </div>
               </div>
             </div>
-
-            <!-- PAGE 22 -->
-            <div tabindex="0" class="page lang">
-              <div class="inner" style="background: white">
+            <div class="page" tabindex="0" data-localize-title="title-pg23-24">
+              <div class="inner">
                 <div class="image" data-localize="M22-0"></div>
-                <div id="page22">
-                  <span
-                    class="lang"
-                    data-localize="M26-1"
-                    style="
-                      text-align: center;
-                      font-size: 2vw;
-                      margin: 0 auto;
-                      width: 75%;
-                      position: absolute;
-                      top: 26%;
-                      left: 12.5%;
-                      font-weight: bold;
-                    "
-                  ></span>
+                <button
+                  type="button"
+                  class="speak aria"
+                  data-page="24"
+                  data-localize="aria-read-text"
+                  aria-pressed="false"
+                  onclick="playStory(this)"
+                ></button>
+                <div class="story-text adjustabletext">
+                  <span class="lang" data-localize="M26-1"></span>
+                  <span class="lang" data-localize="M26-2"></span>
+                  <span class="lang" data-localize="M26-3"></span>
                 </div>
-                <div class="circle" style="bottom: 2%">
-                  <span class="number">22</span>
-                </div>
+                <p class="page-number" aria-hidden="true">24</p>
               </div>
             </div>
-
-            <!-- PAGE 23 -->
-            <div tabindex="0" class="page">
+            <div class="page" tabindex="0" data-localize-title="title-pg25-26">
               <div class="inner">
                 <div class="image" data-localize="M23-0"></div>
-                <div id="page23"></div>
-                <div class="circle" style="bottom: 2%">
-                  <span class="number">23</span>
-                </div>
               </div>
             </div>
-
-            <!-- PAGE 24 -->
-            <div tabindex="0" class="page lang">
-              <div class="inner" style="background: white">
+            <div class="page" tabindex="0" data-localize-title="title-pg25-26">
+              <div class="inner">
                 <div class="image" data-localize="M24-0"></div>
-                <div id="page24">
-                  <span
-                    class="lang"
-                    data-localize="M28-1"
-                    style="
-                      text-align: center;
-                      font-size: 2vw;
-                      margin: 0 auto;
-                      width: 75%;
-                      position: absolute;
-                      top: 31%;
-                      left: 12.5%;
-                      font-weight: bold;
-                    "
-                  ></span>
+                <button
+                  type="button"
+                  class="speak aria"
+                  data-page="26"
+                  data-localize="aria-read-text"
+                  aria-pressed="false"
+                  onclick="playStory(this)"
+                ></button>
+                <div class="story-text adjustabletext">
+                  <span class="lang" data-localize="M28-1"></span>
+                  <span class="lang" data-localize="M28-2"></span>
+                  <span class="lang" data-localize="M28-3"></span>
                 </div>
-                <div class="circle" style="bottom: 2%">
-                  <span class="number">24</span>
-                </div>
+                <p class="page-number" aria-hidden="true">26</p>
               </div>
             </div>
-
-            <!-- PAGE 25 -->
-            <div tabindex="0" class="page">
+            <div class="page" tabindex="0" data-localize-title="title-pg27-28">
               <div class="inner">
                 <div class="image" data-localize="M25-0"></div>
-                <div id="page25"></div>
-                <div class="circle" style="bottom: 2%">
-                  <span class="number">25</span>
-                </div>
               </div>
             </div>
-
-            <!-- PAGE 26 -->
-            <div tabindex="0" class="page lang">
-              <div class="inner" style="background: white">
+            <div class="page" tabindex="0" data-localize-title="title-pg27-28">
+              <div class="inner">
                 <div class="image" data-localize="M26-0"></div>
-                <div id="page26">
-                  <span
-                    class="lang"
-                    data-localize="M30-1"
-                    style="
-                      text-align: center;
-                      font-size: 2vw;
-                      margin: 0 auto;
-                      width: 75%;
-                      position: absolute;
-                      top: 26%;
-                      left: 12.5%;
-                      font-weight: bold;
-                    "
-                  ></span>
-                  <span
-                    class="lang"
-                    data-localize="M30-2"
-                    style="
-                      text-align: center;
-                      font-size: 2vw;
-                      margin: 0 auto;
-                      width: 75%;
-                      position: absolute;
-                      top: 62%;
-                      left: 12.5%;
-                      font-weight: bold;
-                    "
-                  ></span>
+                <button
+                  type="button"
+                  class="speak aria"
+                  data-page="28"
+                  data-localize="aria-read-text"
+                  aria-pressed="false"
+                  onclick="playStory(this)"
+                ></button>
+                <div class="story-text adjustabletext">
+                  <span class="lang" data-localize="M30-1"></span>
+                  <span class="lang" data-localize="M30-2"></span>
+                  <span class="lang" data-localize="M30-3"></span>
                 </div>
-                <div class="circle" style="bottom: 2%">
-                  <span class="number">26</span>
-                </div>
+                <p class="page-number" aria-hidden="true">28</p>
               </div>
             </div>
-
-            <!-- PAGE 27 -->
-            <div tabindex="0" class="page">
+            <div class="page" tabindex="0" data-localize-title="title-pg29-30">
               <div class="inner">
                 <div class="image" data-localize="M27-0"></div>
-                <div id="page27"></div>
-                <div class="circle" style="bottom: 2%">
-                  <span class="number">27</span>
-                </div>
               </div>
             </div>
-
-            <!-- PAGE 28 -->
-            <div tabindex="0" class="page lang">
-              <div class="inner" style="background: white">
+            <div class="page" tabindex="0" data-localize-title="title-pg29-30">
+              <div class="inner">
                 <div class="image" data-localize="M28-0"></div>
-                <div id="page28">
-                  <span
-                    class="lang"
-                    data-localize="M32-1"
-                    style="
-                      text-align: center;
-                      font-size: 2vw;
-                      margin: 0 auto;
-                      width: 75%;
-                      position: absolute;
-                      top: 30%;
-                      left: 12.5%;
-                      font-weight: bold;
-                    "
-                  ></span>
-                  <span
-                    class="lang"
-                    data-localize="M32-2"
-                    style="
-                      text-align: center;
-                      font-size: 2vw;
-                      margin: 0 auto;
-                      width: 75%;
-                      position: absolute;
-                      top: 56%;
-                      left: 12.5%;
-                      font-weight: bold;
-                    "
-                  ></span>
+                <button
+                  type="button"
+                  class="speak aria"
+                  data-page="30"
+                  data-localize="aria-read-text"
+                  aria-pressed="false"
+                  onclick="playStory(this)"
+                ></button>
+                <div class="story-text adjustabletext">
+                  <span class="lang" data-localize="M32-1"></span>
+                  <span class="lang" data-localize="M32-2"></span>
+                  <span class="lang" data-localize="M32-3"></span>
                 </div>
-                <div class="circle" style="bottom: 2%">
-                  <span class="number">28</span>
-                </div>
+                <p class="page-number" aria-hidden="true">30</p>
               </div>
             </div>
-
-            <!-- PAGE 29 -->
-            <div tabindex="0" class="page">
+            <div class="page" tabindex="0" data-localize-title="title-pg31-32">
               <div class="inner">
                 <div class="image" data-localize="M29-0"></div>
-                <div id="page29"></div>
-                <div class="circle" style="bottom: 2%">
-                  <span class="number">29</span>
-                </div>
               </div>
             </div>
-
-            <!-- PAGE 30 -->
-            <div tabindex="0" class="page lang">
-              <div class="inner" style="background: white">
+            <div class="page" tabindex="0" data-localize-title="title-pg31-32">
+              <div class="inner">
                 <div class="image" data-localize="M30-0"></div>
-                <div id="page30">
-                  <span
-                    class="lang"
-                    data-localize="M34-1"
-                    style="
-                      text-align: center;
-                      font-size: 2vw;
-                      margin: 0 auto;
-                      width: 75%;
-                      position: absolute;
-                      top: 36%;
-                      left: 12.5%;
-                      font-weight: bold;
-                    "
-                  ></span>
+                <button
+                  type="button"
+                  class="speak aria"
+                  data-page="32"
+                  data-localize="aria-read-text"
+                  aria-pressed="false"
+                  onclick="playStory(this)"
+                ></button>
+                <div class="story-text adjustabletext">
+                  <span class="lang" data-localize="M34-1"></span>
+                  <span class="lang" data-localize="M34-2"></span>
+                  <span class="lang" data-localize="M34-3"></span>
                 </div>
-                <div class="circle" style="bottom: 2%">
-                  <span class="number">30</span>
+                <p class="page-number" aria-hidden="true">32</p>
+              </div>
+            </div>
+            <div class="page" tabindex="0" data-localize-title="title-act1">
+              <div class="inner">
+                <div class="image" data-localize="ACT1-0"></div>
+                <h2 class="lang adjustabletext act-heading" data-localize="ACT1-title"></h2>
+                <p class="lang act-instruction adjustabletext" data-localize="ACT1-1"></p>
+                <span class="lang tts-label tts-label1" data-localize="ACT1-2"></span>
+                <label class="visually-hidden" for="tts-1"><span class="lang" data-localize="ACT1-aria1"></span></label>
+                <textarea id="tts-1" class="tts-box tts-box1"></textarea>
+                <span class="lang tts-label tts-label2" data-localize="ACT1-3"></span>
+                <label class="visually-hidden" for="tts-2"><span class="lang" data-localize="ACT1-aria2"></span></label>
+                <textarea id="tts-2" class="tts-box tts-box2"></textarea>
+              </div>
+            </div>
+            <div class="page" tabindex="0" data-localize-title="title-act2">
+              <div class="inner">
+                <div class="image" data-localize="ACT2-0"></div>
+                <h2 class="lang adjustabletext act-heading" data-localize="ACT2-title"></h2>
+                <div class="def-block def-block1 adjustabletext multi_img_question" data-correct="a">
+                  <p class="lang def-lead" data-localize="ACT2-q1-lead"></p>
+                  <p class="lang def-sentence" id="defq1" data-localize="ACT2-q1-sentence"></p>
+                  <p class="lang def-ask" data-localize="ACT2-q1-ask"></p>
+                  <div class="choices choices-text" role="radiogroup" aria-labelledby="defq1">
+                    <label class="image-choice text-choice" tabindex="0" role="radio" aria-checked="false">
+                      <input type="radio" name="defq1" value="a" />
+                      <span class="lang choice-text" data-localize="ACT2-q1-a"></span>
+                    </label>
+                    <label class="image-choice text-choice" tabindex="0" role="radio" aria-checked="false">
+                      <input type="radio" name="defq1" value="b" />
+                      <span class="lang choice-text" data-localize="ACT2-q1-b"></span>
+                    </label>
+                    <label class="image-choice text-choice" tabindex="0" role="radio" aria-checked="false">
+                      <input type="radio" name="defq1" value="c" />
+                      <span class="lang choice-text" data-localize="ACT2-q1-c"></span>
+                    </label>
+                    <label class="image-choice text-choice" tabindex="0" role="radio" aria-checked="false">
+                      <input type="radio" name="defq1" value="d" />
+                      <span class="lang choice-text" data-localize="ACT2-q1-d"></span>
+                    </label>
+                  </div>
+                  <div class="multi-img-live-feedback visually-hidden" aria-live="polite"></div>
+                </div>
+                <div class="def-block def-block2 adjustabletext multi_img_question" data-correct="c">
+                  <p class="lang def-lead" data-localize="ACT2-q2-lead"></p>
+                  <p class="lang def-sentence" id="defq2" data-localize="ACT2-q2-sentence"></p>
+                  <p class="lang def-ask" data-localize="ACT2-q2-ask"></p>
+                  <div class="choices choices-text" role="radiogroup" aria-labelledby="defq2">
+                    <label class="image-choice text-choice" tabindex="0" role="radio" aria-checked="false">
+                      <input type="radio" name="defq2" value="a" />
+                      <span class="lang choice-text" data-localize="ACT2-q2-a"></span>
+                    </label>
+                    <label class="image-choice text-choice" tabindex="0" role="radio" aria-checked="false">
+                      <input type="radio" name="defq2" value="b" />
+                      <span class="lang choice-text" data-localize="ACT2-q2-b"></span>
+                    </label>
+                    <label class="image-choice text-choice" tabindex="0" role="radio" aria-checked="false">
+                      <input type="radio" name="defq2" value="c" />
+                      <span class="lang choice-text" data-localize="ACT2-q2-c"></span>
+                    </label>
+                    <label class="image-choice text-choice" tabindex="0" role="radio" aria-checked="false">
+                      <input type="radio" name="defq2" value="d" />
+                      <span class="lang choice-text" data-localize="ACT2-q2-d"></span>
+                    </label>
+                  </div>
+                  <div class="multi-img-live-feedback visually-hidden" aria-live="polite"></div>
+                </div>
+                <div class="def-block def-block3 adjustabletext multi_img_question" data-correct="b">
+                  <p class="lang def-lead" data-localize="ACT2-q3-lead"></p>
+                  <p class="lang def-sentence" id="defq3" data-localize="ACT2-q3-sentence"></p>
+                  <p class="lang def-ask" data-localize="ACT2-q3-ask"></p>
+                  <div class="choices choices-text" role="radiogroup" aria-labelledby="defq3">
+                    <label class="image-choice text-choice" tabindex="0" role="radio" aria-checked="false">
+                      <input type="radio" name="defq3" value="a" />
+                      <span class="lang choice-text" data-localize="ACT2-q3-a"></span>
+                    </label>
+                    <label class="image-choice text-choice" tabindex="0" role="radio" aria-checked="false">
+                      <input type="radio" name="defq3" value="b" />
+                      <span class="lang choice-text" data-localize="ACT2-q3-b"></span>
+                    </label>
+                    <label class="image-choice text-choice" tabindex="0" role="radio" aria-checked="false">
+                      <input type="radio" name="defq3" value="c" />
+                      <span class="lang choice-text" data-localize="ACT2-q3-c"></span>
+                    </label>
+                    <label class="image-choice text-choice" tabindex="0" role="radio" aria-checked="false">
+                      <input type="radio" name="defq3" value="d" />
+                      <span class="lang choice-text" data-localize="ACT2-q3-d"></span>
+                    </label>
+                  </div>
+                  <div class="multi-img-live-feedback visually-hidden" aria-live="polite"></div>
                 </div>
               </div>
             </div>
-
-            <!-- PAGE 31 -->
-            <div tabindex="0" class="page lang">
-              <div class="inner" style="background: white">
-                <div id="page31"></div>
+            <div class="page" tabindex="0" data-localize-title="title-act3">
+              <div class="inner">
+                <div class="image" data-localize="ACT3-0"></div>
+                <h2 class="lang adjustabletext act-heading" data-localize="ACT3-title"></h2>
+                <p class="lang hfw-word" data-localize="ACT3-word"></p>
+                <div class="hfw-intro adjustabletext">
+                  <p class="lang" data-localize="ACT3-1"></p>
+                  <p class="lang" data-localize="ACT3-2"></p>
+                </div>
+                <p class="lang hfw-passage adjustabletext" data-localize="ACT3-passage" style="height: 18.65%"></p>
+                <p class="lang hfw-ask-count adjustabletext" id="hfw3-ask" data-localize="ACT3-3" style="top: 52.25%"></p>
+                <label class="visually-hidden" for="hfw3-count"><span class="lang" data-localize="ACT3-aria-count"></span></label>
+                <input id="hfw3-count" class="hfw-count" type="text" inputmode="numeric" autocomplete="off" aria-describedby="hfw3-ask" style="top: 60.05%; height: 9.65%" />
+                <div class="hfw-count-feedback visually-hidden" aria-live="polite"></div>
+                <p class="lang hfw-ask-write adjustabletext" data-localize="ACT3-4" style="top: 72.77%"></p>
+                <label class="visually-hidden" for="hfw3-write"><span class="lang" data-localize="ACT3-aria-write"></span></label>
+                <input id="hfw3-write" class="hfw-write" type="text" autocomplete="off" style="top: 78.47%; height: 10.55%" />
+              </div>
+            </div>
+            <div class="page" tabindex="0" data-localize-title="title-act4">
+              <div class="inner">
+                <div class="image" data-localize="ACT4-0"></div>
+                <h2 class="lang adjustabletext act-heading" data-localize="ACT4-title"></h2>
+                <p class="lang hfw-word" data-localize="ACT4-word"></p>
+                <div class="hfw-intro adjustabletext">
+                  <p class="lang" data-localize="ACT4-1"></p>
+                  <p class="lang" data-localize="ACT4-2"></p>
+                </div>
+                <p class="lang hfw-passage adjustabletext" data-localize="ACT4-passage" style="height: 15.68%"></p>
+                <p class="lang hfw-ask-count adjustabletext" id="hfw4-ask" data-localize="ACT4-3" style="top: 49.28%"></p>
+                <label class="visually-hidden" for="hfw4-count"><span class="lang" data-localize="ACT4-aria-count"></span></label>
+                <input id="hfw4-count" class="hfw-count" type="text" inputmode="numeric" autocomplete="off" aria-describedby="hfw4-ask" style="top: 57.08%; height: 9.62%" />
+                <div class="hfw-count-feedback visually-hidden" aria-live="polite"></div>
+                <p class="lang hfw-ask-write adjustabletext" data-localize="ACT4-4" style="top: 69.77%"></p>
+                <label class="visually-hidden" for="hfw4-write"><span class="lang" data-localize="ACT4-aria-write"></span></label>
+                <input id="hfw4-write" class="hfw-write" type="text" autocomplete="off" style="top: 75.47%; height: 10.55%" />
+              </div>
+            </div>
+            <div class="page" tabindex="0" data-localize-title="title-act5">
+              <div class="inner">
+                <div class="image" data-localize="ACT5-0"></div>
+                <h2 class="lang adjustabletext act-heading" data-localize="ACT5-title"></h2>
+                <p class="lang hfw-word" data-localize="ACT5-word"></p>
+                <div class="hfw-intro adjustabletext">
+                  <p class="lang" data-localize="ACT5-1"></p>
+                  <p class="lang" data-localize="ACT5-2"></p>
+                </div>
+                <p class="lang hfw-passage adjustabletext" data-localize="ACT5-passage" style="height: 13.20%"></p>
+                <p class="lang hfw-ask-count adjustabletext" id="hfw5-ask" data-localize="ACT5-3" style="top: 46.80%"></p>
+                <label class="visually-hidden" for="hfw5-count"><span class="lang" data-localize="ACT5-aria-count"></span></label>
+                <input id="hfw5-count" class="hfw-count" type="text" inputmode="numeric" autocomplete="off" aria-describedby="hfw5-ask" style="top: 54.60%; height: 9.65%" />
+                <div class="hfw-count-feedback visually-hidden" aria-live="polite"></div>
+                <p class="lang hfw-ask-write adjustabletext" data-localize="ACT5-4" style="top: 67.32%"></p>
+                <label class="visually-hidden" for="hfw5-write"><span class="lang" data-localize="ACT5-aria-write"></span></label>
+                <input id="hfw5-write" class="hfw-write" type="text" autocomplete="off" style="top: 73.02%; height: 10.54%" />
+              </div>
+            </div>
+            <div class="page" tabindex="0" data-localize-title="title-act6">
+              <div class="inner">
+                <div class="image" data-localize="ACT6-0"></div>
+                <h2 class="lang adjustabletext act-heading" data-localize="ACT6-title"></h2>
+                <p class="lang hfw-word" data-localize="ACT6-word"></p>
+                <div class="hfw-intro adjustabletext">
+                  <p class="lang" data-localize="ACT6-1"></p>
+                  <p class="lang" data-localize="ACT6-2"></p>
+                </div>
+                <p class="lang hfw-passage adjustabletext" data-localize="ACT6-passage" style="height: 15.05%"></p>
+                <p class="lang hfw-ask-count adjustabletext" id="hfw6-ask" data-localize="ACT6-3" style="top: 48.65%"></p>
+                <label class="visually-hidden" for="hfw6-count"><span class="lang" data-localize="ACT6-aria-count"></span></label>
+                <input id="hfw6-count" class="hfw-count" type="text" inputmode="numeric" autocomplete="off" aria-describedby="hfw6-ask" style="top: 56.45%; height: 9.62%" />
+                <div class="hfw-count-feedback visually-hidden" aria-live="polite"></div>
+                <p class="lang hfw-ask-write adjustabletext" data-localize="ACT6-4" style="top: 69.13%"></p>
+                <label class="visually-hidden" for="hfw6-write"><span class="lang" data-localize="ACT6-aria-write"></span></label>
+                <input id="hfw6-write" class="hfw-write" type="text" autocomplete="off" style="top: 74.83%; height: 10.55%" />
+              </div>
+            </div>
+            <div class="page" tabindex="0" data-localize-title="title-act7">
+              <div class="inner">
+                <div class="image" data-localize="ACT7-0"></div>
+                <h2 class="lang adjustabletext act-heading" data-localize="ACT7-title"></h2>
+                <p class="lang act-instruction tf-instruction adjustabletext" data-localize="ACT7-1"></p>
+                <div class="tf-row" data-correct="true" style="top: 25.52%">
+                  <p class="lang tf-statement adjustabletext" id="tf1" data-localize="ACT7-s1"></p>
+                  <button type="button" class="tf-face tf-true aria" data-value="true" role="radio" aria-checked="false"
+                          data-localize="ACT7-aria-true1" aria-describedby="tf1">
+                    <img src="./assets/img/activities/True-Face.jpg" alt="" role="presentation" />
+                    <span class="lang tf-label" data-localize="ACT7-true"></span>
+                  </button>
+                  <button type="button" class="tf-face tf-false aria" data-value="false" role="radio" aria-checked="false"
+                          data-localize="ACT7-aria-false1" aria-describedby="tf1">
+                    <img src="./assets/img/activities/False-Face.jpg" alt="" role="presentation" />
+                    <span class="lang tf-label" data-localize="ACT7-false"></span>
+                  </button>
+                  <div class="tf-feedback visually-hidden" aria-live="polite"></div>
+                </div>
+                <div class="tf-row" data-correct="false" style="top: 38.70%">
+                  <p class="lang tf-statement adjustabletext" id="tf2" data-localize="ACT7-s2"></p>
+                  <button type="button" class="tf-face tf-true aria" data-value="true" role="radio" aria-checked="false"
+                          data-localize="ACT7-aria-true2" aria-describedby="tf2">
+                    <img src="./assets/img/activities/True-Face.jpg" alt="" role="presentation" />
+                    <span class="lang tf-label" data-localize="ACT7-true"></span>
+                  </button>
+                  <button type="button" class="tf-face tf-false aria" data-value="false" role="radio" aria-checked="false"
+                          data-localize="ACT7-aria-false2" aria-describedby="tf2">
+                    <img src="./assets/img/activities/False-Face.jpg" alt="" role="presentation" />
+                    <span class="lang tf-label" data-localize="ACT7-false"></span>
+                  </button>
+                  <div class="tf-feedback visually-hidden" aria-live="polite"></div>
+                </div>
+                <div class="tf-row" data-correct="false" style="top: 53.00%">
+                  <p class="lang tf-statement adjustabletext" id="tf3" data-localize="ACT7-s3"></p>
+                  <button type="button" class="tf-face tf-true aria" data-value="true" role="radio" aria-checked="false"
+                          data-localize="ACT7-aria-true3" aria-describedby="tf3">
+                    <img src="./assets/img/activities/True-Face.jpg" alt="" role="presentation" />
+                    <span class="lang tf-label" data-localize="ACT7-true"></span>
+                  </button>
+                  <button type="button" class="tf-face tf-false aria" data-value="false" role="radio" aria-checked="false"
+                          data-localize="ACT7-aria-false3" aria-describedby="tf3">
+                    <img src="./assets/img/activities/False-Face.jpg" alt="" role="presentation" />
+                    <span class="lang tf-label" data-localize="ACT7-false"></span>
+                  </button>
+                  <div class="tf-feedback visually-hidden" aria-live="polite"></div>
+                </div>
+                <div class="tf-row" data-correct="true" style="top: 66.48%">
+                  <p class="lang tf-statement adjustabletext" id="tf4" data-localize="ACT7-s4"></p>
+                  <button type="button" class="tf-face tf-true aria" data-value="true" role="radio" aria-checked="false"
+                          data-localize="ACT7-aria-true4" aria-describedby="tf4">
+                    <img src="./assets/img/activities/True-Face.jpg" alt="" role="presentation" />
+                    <span class="lang tf-label" data-localize="ACT7-true"></span>
+                  </button>
+                  <button type="button" class="tf-face tf-false aria" data-value="false" role="radio" aria-checked="false"
+                          data-localize="ACT7-aria-false4" aria-describedby="tf4">
+                    <img src="./assets/img/activities/False-Face.jpg" alt="" role="presentation" />
+                    <span class="lang tf-label" data-localize="ACT7-false"></span>
+                  </button>
+                  <div class="tf-feedback visually-hidden" aria-live="polite"></div>
+                </div>
+                <div class="tf-row" data-correct="false" style="top: 84.45%">
+                  <p class="lang tf-statement adjustabletext" id="tf5" data-localize="ACT7-s5"></p>
+                  <button type="button" class="tf-face tf-true aria" data-value="true" role="radio" aria-checked="false"
+                          data-localize="ACT7-aria-true5" aria-describedby="tf5">
+                    <img src="./assets/img/activities/True-Face.jpg" alt="" role="presentation" />
+                    <span class="lang tf-label" data-localize="ACT7-true"></span>
+                  </button>
+                  <button type="button" class="tf-face tf-false aria" data-value="false" role="radio" aria-checked="false"
+                          data-localize="ACT7-aria-false5" aria-describedby="tf5">
+                    <img src="./assets/img/activities/False-Face.jpg" alt="" role="presentation" />
+                    <span class="lang tf-label" data-localize="ACT7-false"></span>
+                  </button>
+                  <div class="tf-feedback visually-hidden" aria-live="polite"></div>
+                </div>
+              </div>
+            </div>
+            <div class="page" tabindex="0" data-localize-title="title-act8">
+              <div class="inner">
+                <div class="image" data-localize="ACT8-0"></div>
+              </div>
+            </div>
+            <div class="page" tabindex="0" data-localize-title="title-back">
+              <div class="inner">
                 <div class="image" data-localize="M00-Back"></div>
               </div>
             </div>
           </div>
-          <!-- <img src="./assets/img/Turnpage-icon.svg" style="
-          width: 4%;
-          height: 5%;
-          position: relative;
-          margin-left: 2em;
-      "> -->
-
-          <!-- <nav id="navigators">
-            <button id="prev-page" onclick="pagePrevious()">
-              <img
-                src="./assets/img/Turnpage-icon.svg"
-                style="margin-right: 10%; transform: scaleX(-1)"
-              />
-            </button>
-            <button id="next-page" onclick="pageNext()">
-              <img src="./assets/img/Turnpage-icon.svg" />
-            </button>
-          </nav> -->
         </div>
 
         <nav id="page-turners">
@@ -955,43 +848,40 @@
     </svg>
 
     <script type="text/javascript">
-      // Create the flipbook
-      // const pageTurn = document.getElementById("page-turners");
-      let w = $(window).width();
-      let availableHeight = $(window).height() - 85 - 60;
-      /*let availableHeight =
-        $(window).height() -
-        document.querySelector(".ui__header").offsetHeight * 1.4 -
-        document.querySelector("#page-turners").offsetHeight; */
-      let aspectRatio = 0.6363;
+      // page geometry is in page units: 1pu = 1% of a page's height, set as --pu below.
+      // that keeps the overlays lined up with the artwork at any window size.
+      const ASPECT_RATIO = 0.6363;
+      const CHROME_FALLBACK = 145; // header + page turners, before they are shown
 
-      let bookHeight = availableHeight;
-      let bookWidth = bookHeight / aspectRatio;
+      function bookSize() {
+        const viewportWidth = $(window).width();
+        const header = document.querySelector(".ui__header");
+        const turners = document.querySelector("#page-turners");
+        const chrome =
+          header.offsetHeight * 1.4 + turners.offsetHeight || CHROME_FALLBACK;
 
-      if (bookWidth > w) {
-        bookWidth = w;
-        bookHeight = bookWidth * aspectRatio;
+        let height = $(window).height() - chrome;
+        let width = height / ASPECT_RATIO;
+        if (width > viewportWidth) {
+          width = viewportWidth;
+          height = width * ASPECT_RATIO;
+        }
+        return { width: Math.round(width), height: Math.round(height) };
       }
 
-      // pageTurn.style.width = bookWidth;
+      function setPageUnit(height) {
+        document
+          .querySelector(".flipbook")
+          .style.setProperty("--pu", height / 100 + "px");
+      }
 
+      const initialSize = bookSize();
       $(".flipbook").turn({
-        // Width
-
-        width: bookWidth,
-
-        // Height
-
-        height: bookHeight,
-
-        // Elevation
-
-        // Enable gradients
+        width: initialSize.width,
+        height: initialSize.height,
         gradients: true,
-
-        // autoCenter: true,
-        // Hardware Acceleration
       });
+      setPageUnit(initialSize.height);
 
       // Button to go to the next page
       function pageNext() {
@@ -1003,7 +893,42 @@
         $(".flipbook").turn("previous");
       }
 
+      function resizeFrame() {
+        const size = bookSize();
+        const current = $(".flipbook").turn("size");
+        if (
+          Math.abs(current.width - size.width) > 1 ||
+          Math.abs(current.height - size.height) > 1
+        ) {
+          $(".flipbook").turn("size", size.width, size.height);
+          setPageUnit(size.height);
+          resizeFont();
+        }
+      }
+
       jQuery.event.add(window, "resize", resizeFrame);
+
+      // shrinks any block whose text runs past its box. french needs it, english rarely does.
+      function adjustFontSize(element) {
+        element.style.fontSize = "";
+        let size = parseFloat(window.getComputedStyle(element).fontSize);
+        let guard = 80;
+        while (
+          guard-- > 0 &&
+          size > 8 &&
+          (element.scrollHeight > element.clientHeight + 1 ||
+            element.scrollWidth > element.clientWidth + 1)
+        ) {
+          size -= 0.5;
+          element.style.fontSize = size + "px";
+        }
+      }
+
+      function resizeFont() {
+        document
+          .querySelectorAll(".page-wrapper:not([inert]) .adjustabletext")
+          .forEach(adjustFontSize);
+      }
 
       function disableScroll() {
         window.scrollTo(0, 0);
@@ -1019,9 +944,13 @@
           "End",
         ];
 
-        if (keysToPrevent.includes(event.key)) {
+        if (keysToPrevent.includes(event.key) && !isTypingTarget(event.target)) {
           event.preventDefault();
         }
+      }
+
+      function isTypingTarget(node) {
+        return node && (node.tagName === "INPUT" || node.tagName === "TEXTAREA");
       }
 
       document.addEventListener("DOMContentLoaded", function () {
@@ -1029,80 +958,11 @@
         document.addEventListener("keydown", preventScrollOnKeys);
       });
 
-      function resizeFrame() {
-        let w = $(window).width();
-        //let availableHeight = $(window).height() - 85 - 60;
-        let availableHeight =
-          $(window).height() -
-          document.querySelector(".ui__header").offsetHeight * 1.4 -
-          document.querySelector("#page-turners").offsetHeight;
-        let aspectRatio = 0.6363;
-
-        let bookHeight = availableHeight;
-        let bookWidth = bookHeight / aspectRatio;
-
-        if (bookWidth > w) {
-          bookWidth = w;
-          bookHeight =
-            bookWidth * aspectRatio -
-            document.querySelector(".ui__header").offsetHeight * 1.4 -
-            document.querySelector("#page-turners").offsetHeight;
-        }
-
-        // if (w <= 1300) {
-
-        $(".flipbook").turn("size", bookWidth, bookHeight);
-        // pageTurn.style.width = bookWidth;
-        // }
-        //  else {
-        //   $(".flipbook").turn("size", "1200", "750");
-        // }
-
-        // if (w > 1200 && w <= 1300) {
-        //   $(".flipbook").turn("size", "1175", "700");
-        // } else if (w > 1100 && w <= 1200) {
-        //   $(".flipbook").turn("size", "1075", "640");
-        // } else if (w > 1000 && w <= 1100) {
-        //   $(".flipbook").turn("size", "975", "580");
-        // } else if (w > 900 && w <= 1000) {
-        //   $(".flipbook").turn("size", "875", "520");
-        // } else if (w > 800 && w <= 900) {
-        //   $(".flipbook").turn("size", "775", "460");
-        // } else if (w > 700 && w <= 800) {
-        //   $(".flipbook").turn("size", "675", "400");
-        // } else if (w > 600 && w <= 700) {
-        //   $(".flipbook").turn("size", "575", "340");
-        // } else if (w > 500 && w <= 600) {
-        //   $(".flipbook").turn("size", "475", "280");
-        // } else if (w > 400 && w <= 500) {
-        //   $(".flipbook").turn("size", "375", "220");
-        // } else if (w > 300 && w <= 400) {
-        //   $(".flipbook").turn("size", "275", "160");
-        // } else {
-        //   $(".flipbook").turn("size", "1200", "750");
-        // }
-      }
-
-      // console.log($(".flipbook").turn("page"));
-
       $(".flipbook").bind("turning", function (event, page, obj) {
+        stopStory();
         const pageTurners = document.getElementsByClassName("turn-button");
         const totalPages = $(".flipbook").turn("pages");
-        // console.log(pageTurners);
-        //console.log("Page" + page);
-
-        //console.log($(".flipbook").turn("pages"));
-        // if (page == 1) {
-        //   pageTurners[0].style.visibility = "hidden";
-        //   pageTurners[1].style.visibility = "visible";
-        // } else if (page > 1 && page < totalPages) {
-        //   pageTurners[0].style.visibility = "visible";
-        //   pageTurners[1].style.visibility = "visible";
-        // } else {
-        //   pageTurners[1].style.visibility = "hidden";
-        //   pageTurners[0].style.visibility = "visible";
-        // }
-
+        // pageTurners[0] is "next", pageTurners[1] is "previous"
         if (page == 1) {
           pageTurners[1].style.visibility = "hidden";
           pageTurners[0].style.visibility = "visible";
@@ -1116,14 +976,17 @@
       });
 
       $(".flipbook").bind("turned", function (event, page, obj) {
-        document
-          .querySelector(`[page='${page}']`)
-          .querySelector(".page")
-          .focus();
+        const wrapper = document.querySelector("[page='" + page + "']");
+        const target = wrapper && wrapper.querySelector(".page");
+        if (target) {
+          target.focus();
+        }
+        resizeFont();
+        generateParentWindowTitle();
       });
     </script>
   </body>
 
+  <script src="./assets/js/story-words.js"></script>
   <script src="./assets/js/main.js"></script>
-  <script src="./assets/js/translate.js"></script>
 </html>

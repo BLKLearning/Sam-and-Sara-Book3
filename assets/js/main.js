@@ -74,22 +74,62 @@ function translatePage() {
         arrLang[_currLanguage][$(this).attr("data-localize")]
       );
     });
-    //update the lang attribute of the html element
-    _parentHTML.setAttribute("lang", _currLanguage + "-CA");
+    $(".imagealt").each(function () {
+      $(this).attr("alt", arrLang[_currLanguage][$(this).attr("data-localize")]);
+    });
+    $(".titlelang").each(function () {
+      $(this).attr(
+        "title",
+        arrLang[_currLanguage][$(this).attr("data-localize")]
+      );
+    });
+    //update the lang attribute of the html element - fr2 is still French
+    _parentHTML.setAttribute(
+      "lang",
+      (_currLanguage === "en" ? "en" : "fr") + "-CA"
+    );
     //set the title of the parent iframe
     if (_parentiFrame != null) {
       _parentiFrame.setAttribute("aria-label", arrLang[_currLanguage]["title"]);
     }
     //translate the parent window title
     if (_parentDocument != null) {
-      _parentDocument.querySelector("title").innerText =
-        arrLang[_currLanguage]["title"];
+      generateParentWindowTitle();
+    }
+    //answers already given belong to the previous language
+    resetActivities();
+    wrapStoryWords();
+    if (typeof resizeFont === "function") {
+      resizeFont();
     }
   }
 }
 
+// puts the open spread in the browser tab so a screen reader announces where you are.
+function generateParentWindowTitle() {
+  if (_parentDocument == null || arrLang == null) {
+    return;
+  }
+  var titletext = arrLang[_currLanguage]["title"];
+  var firstvisiblepage = document.querySelector(".page-wrapper:not([inert])");
+  if (firstvisiblepage) {
+    var pageelem = firstvisiblepage.querySelector("[data-localize-title]");
+    if (pageelem) {
+      titletext =
+        arrLang[_currLanguage][pageelem.getAttribute("data-localize-title")] +
+        " - " +
+        titletext;
+    }
+  }
+  _parentDocument.querySelector("title").innerText = titletext;
+}
+
 window.addEventListener("load", function () {
   _parentHTML = this.document.querySelector("html");
+  $.getJSON("assets/audio/timings.json", function (timings) {
+    //when each word is spoken, for the read-aloud highlight
+    _timings = timings;
+  });
   $.getJSON("content.json", function (arrlang) {
     //save this so we don't have to read it again
     arrLang = arrlang;
@@ -98,6 +138,8 @@ window.addEventListener("load", function () {
 
     $(function () {
       $(".translate").click(function () {
+        //a language change means a different recording, so stop this one
+        stopStory();
         _currLanguage = $(this).attr("id");
 
         translatePage();
@@ -121,288 +163,131 @@ window.addEventListener("load", function () {
   });
 });
 
-// /* ==============================================
-//       Text - Audio Highlight
-//    ============================================== */
+// read aloud: the speaker button plays the page's recording and lights each word.
+// word times are precomputed in assets/audio/timings.json, so the highlight does not
+// depend on the browser having a speech engine. that file is now maintained by hand.
+var _timings = null;
+var _player = null;
 
-// function playText(text, recording = "", speed = 1) {
-//   const speakButtons = document.getElementsByClassName("speak");
-//   // const pageText = document.getElementById(text);
-//   // const words = pageText.innerText.trim();
-//   // const wordList = words.trim().split(" ");
-
-//   // console.log(words);
-//   // console.log(wordList);
-
-//   const displayList = document.getElementById(text);
-//   const words = displayList.innerText.trim();
-//   const highlightedSpan = displayList.getElementsByTagName("span");
-//   console.log(words);
-
-//   var num = 0;
-//   /* Disable all buttons so speech does not repeat or allow another instance to run */
-
-//   for (var i = 0; i < speakButtons.length; i++) {
-//     speakButtons[i].disabled = true;
-//   }
-
-//   /* New object for utterance instance */
-
-//   const utterance = new SpeechSynthesisUtterance(words);
-
-//   /* After completing a spoken line, re-enable all buttons */
-
-//   utterance.lang = "en-CA";
-
-//   if (_currLanguage === "fr") {
-//     utterance.lang = "fr-CA";
-//   }
-
-//   utterance.rate = speed;
-//   utterance.volume = 0;
-
-//   if (recording === "") {
-//     utterance.volume = 1;
-//   }
-
-//   /* Play recording of mp3 audio */
-//   const audio = new Audio(recording);
-//   audio.play();
-
-//   /* Boundary of each word read, highlight a word */
-
-//   var textColor;
-
-//   utterance.addEventListener("boundary", (event) => {
-//     /* Only want word elements be read */
-//     /* Counting sentence elements will cause the num variable to race ahead */
-
-//     if (event.name === "sentence") {
-//       return;
-//     }
-
-//     // const wordStart = event.charIndex;
-
-//     // let wordLength = event.charLength;
-//     // if (wordLength === undefined) {
-//     //   // Safari doesn't provide charLength, so fall back to a regex to find the current word and its length (probably misses some edge cases, but good enough for this demo)
-//     //   const match = words.substring(wordStart).match(/^[a-z\d']*/i);
-//     //   wordLength = match[0].length;
-//     // }
-
-//     // // wrap word in <mark> tag
-//     // const wordEnd = wordStart + wordLength;
-//     // const word = words.substring(wordStart, wordEnd);
-//     // const markedText = words.substring(0, wordStart) + '<span style="background-color: yellow;">' + word + '</span>' + words.substring(wordEnd);
-//     // pageText.innerHTML = markedText;
-//     // });
-//     originalTextColor = textColor;
-
-//     textColor = highlightedSpan[num].style.color;
-
-//     changeBackgroundColor(highlightedSpan[num], "yellow");
-
-//     if (num > 0) {
-//       revertBackgroundColor(highlightedSpan[num - 1], originalTextColor);
-//     }
-
-//     num += 1;
-//   });
-
-//   /* Voice out the utterance taken from the page's text content */
-//   utterance.addEventListener("end", () => {
-//     for (var i = 0; i < speakButtons.length; i++) {
-//       speakButtons[i].disabled = false;
-//     }
-
-//     for (var i = 0; i < highlightedSpan.length; i++) {
-//       highlightedSpan[i].style.backgroundColor = null;
-
-//       if (i === highlightedSpan.length - 1) {
-//         revertBackgroundColor(highlightedSpan[i], textColor);
-//       }
-//     }
-//   });
-
-//   speechSynthesis.speak(utterance);
-// }
-
-//   if (originalText.length > 1) {
-//     originalText.forEach((element) => pageText.innerHTML += element);
-
-// }
-
-//     else {
-//   pageText.innerHTML = words;
-//     }
-// });
-
-function playText(text, recording = "") {
-  const speakButtons = document.getElementsByClassName("speak");
-  const translateButtons = document.getElementsByClassName("translate");
-  let speed = 1;
-  const audioFile = document.getElementById(recording).innerText;
-  const recordingContents = audioFile.split("|");
-  //console.log(recordingContents);
-  if (recordingContents.length > 1) {
-    //console.log(recordingContents[1]);
-    speed = +recordingContents[1];
-    //console.log(speed);
-  } // const audioLink = audioFile.innerText.trim();
-
-  // if (audioLink == null) {
-  //   const audio = new Audio("");
-  // } else {
-  //   const audio = new Audio(audioLink);
-  // }
-
-  const audio = new Audio(recordingContents[0]);
-  const displayList = document.getElementById(text);
-  const words = displayList.innerText.trim();
-
-  // console.log(audioLink);
-
-  //build array representing words with <span> </span>
-  var displayWordArray = new Array();
-  var validWordArray = new Array();
-  const spiltonSpan = displayList.innerHTML.trim().split("<span");
-
-  spiltonSpan.forEach((spanElem, index) => {
-    const splitonEndSpan = spanElem.trim().split("</span>");
-    if (splitonEndSpan.length == 1) {
-      /* words before span - shouldn't happen */
-      if (splitonEndSpan[0] != "") {
-        const retVals = doSplit(
-          spanElem,
-          displayWordArray,
-          validWordArray,
-          false
-        );
-        [displayWordArray, validWordArray] = retVals;
+// wraps each word in its own span so highlighting is a class toggle, not a rewrite.
+// runs after translatePage() swaps the text, and before adjustFontSize() measures it.
+function wrapStoryWords() {
+  document.querySelectorAll(".story-text").forEach(function (page) {
+    var index = 0;
+    page.querySelectorAll("span.lang").forEach(function (line) {
+      var parts = splitStoryWords(line.textContent);
+      if (!parts.length) {
+        return;
       }
-    } else if (splitonEndSpan.length >= 2) {
-      const splitBetweenSpan = splitonEndSpan[0].trim().split(">");
-      displayWordArray.push("<span " + splitBetweenSpan[0] + ">");
-      /* words inside span*/
-      const retVals = doSplit(
-        splitBetweenSpan[1],
-        displayWordArray,
-        validWordArray,
-        true
-      );
-      [displayWordArray, validWordArray] = retVals;
-
-      /*words after the span - shouldn't happen */
-      if (splitonEndSpan[1] != "") {
-        const retVals = doSplit(
-          splitonEndSpan[1],
-          displayWordArray,
-          validWordArray,
-          false
-        );
-        [displayWordArray, validWordArray] = retVals;
-      }
-    }
+      line.textContent = "";
+      parts.forEach(function (part) {
+        // quote marks go outside the span, so a lone guillemet never lights up.
+        if (part.prefix) {
+          line.appendChild(document.createTextNode(part.prefix));
+        }
+        var word = document.createElement("span");
+        word.className = "story-word";
+        word.setAttribute("data-w", index++);
+        word.textContent = part.word;
+        line.appendChild(word);
+        if (part.suffix) {
+          line.appendChild(document.createTextNode(part.suffix));
+        }
+        // the separator goes back as it came, so a &nbsp; holding two words still holds.
+        if (part.sep) {
+          line.appendChild(document.createTextNode(part.sep));
+        }
+      });
+    });
   });
+}
 
-  var num = 0;
-  /* Disable all buttons so speech does not repeat or allow another instance to run */
+function stopStory() {
+  if (!_player) {
+    return;
+  }
+  // let go of the player first. pausing fires events that must not stop the next one.
+  var player = _player;
+  _player = null;
 
-  for (var i = 0; i < speakButtons.length; i++) {
-    speakButtons[i].disabled = true;
+  cancelAnimationFrame(player.raf);
+  player.audio.removeEventListener("ended", stopStory);
+  player.audio.removeEventListener("error", stopStory);
+  player.audio.pause();
+  player.words.forEach(function (word) {
+    word.classList.remove("is-speaking");
+  });
+  player.button.classList.remove("is-playing");
+  player.button.setAttribute("aria-pressed", "false");
+}
+
+function playStory(button) {
+  var wasPlaying = _player && _player.button === button;
+  stopStory();
+  if (wasPlaying) {
+    return; /* a second click on the button that is playing stops it */
   }
 
-  for (var i = 0; i < translateButtons.length; i++) {
-    translateButtons[i].disabled = true;
+  var page = button.getAttribute("data-page");
+  var source = arrLang && arrLang[_currLanguage]["audio-" + page];
+  if (!source) {
+    return;
   }
+  var timing = _timings && _timings[_currLanguage + "/" + page];
+  var audio = new Audio(source);
 
-  const utterance = new SpeechSynthesisUtterance(words);
+  _player = {
+    audio: audio,
+    button: button,
+    words: Array.prototype.slice.call(
+      button.closest(".inner").querySelectorAll(".story-text .story-word")
+    ),
+    starts: timing ? timing.w : [],
+    spoken: -1,
+    raf: 0
+  };
 
-  utterance.volume = 0;
-  utterance.rate = speed;
-  utterance.lang = "en-CA";
-
-  // if (_currLanguage === "fr") {
-  //   utterance.lang = "fr-CA";
-  // }
-
-  utterance.addEventListener("boundary", (event) => {
-    /* Only want word elements be read */
-    /* Counting sentence elements will cause the num variable to race ahead */
-
-    if (event.name === "sentence") {
-      return;
-    }
-
-    num = highlightWord(displayList, displayWordArray, validWordArray, num);
-
-    num++;
-  });
-
-  utterance.addEventListener("end", () => {
-    for (var i = 0; i < speakButtons.length; i++) {
-      speakButtons[i].disabled = false;
-    }
-    for (var i = 0; i < translateButtons.length; i++) {
-      translateButtons[i].disabled = false;
-    }
-    highlightWord(displayList, displayWordArray, validWordArray, -1);
-  });
-
-  //   /* Play recording of mp3 audio */
-
+  button.classList.add("is-playing");
+  button.setAttribute("aria-pressed", "true");
+  audio.addEventListener("ended", stopStory);
+  audio.addEventListener("error", stopStory);
   audio.play();
-  speechSynthesis.speak(utterance);
+  followAudio();
 }
 
-function highlightWord(wordElem, wordArray, validWordArray, wordNum) {
-  var tempWordArray = wordArray.slice();
-  var currWord;
-
-  if (wordNum >= 0 && wordNum < validWordArray.length) {
-    currWord = tempWordArray[validWordArray[wordNum]];
-    //first check for stand alone punctuation that isn't a word
-    if (/^((?![a-zA-Z0-9\xE0\xC0]).)*$/.test(currWord)) {
-      wordNum++;
-      wordNum = highlightWord(wordElem, wordArray, validWordArray, wordNum);
+// binary searches the start times for the word being spoken right now.
+// only touches the class when the answer changes, not every frame.
+function followAudio() {
+  if (!_player) {
+    return;
+  }
+  var starts = _player.starts;
+  var now = _player.audio.currentTime;
+  var lo = 0;
+  var hi = starts.length - 1;
+  var speaking = -1;
+  while (lo <= hi) {
+    var mid = (lo + hi) >> 1;
+    if (starts[mid] <= now) {
+      speaking = mid;
+      lo = mid + 1;
     } else {
-      tempWordArray[validWordArray[wordNum]] = "<mark>" + currWord + "</mark>";
-      wordElem.innerHTML = tempWordArray.join(" ");
+      hi = mid - 1;
     }
-  } else {
-    wordElem.innerHTML = tempWordArray.join(" ");
   }
 
-  return wordNum;
-}
-
-function doSplit(stringToSplit, displayWordArray, validWordArray, pushEndSpan) {
-  const tempSplit = stringToSplit.trim().split(/\s+/);
-  const range = [...Array(tempSplit.length).keys()].map(
-    (x) => x + displayWordArray.length
-  );
-  displayWordArray = displayWordArray.concat(tempSplit);
-  if (pushEndSpan) {
-    displayWordArray.push("</span>");
+  if (speaking !== _player.spoken) {
+    if (_player.words[_player.spoken]) {
+      _player.words[_player.spoken].classList.remove("is-speaking");
+    }
+    if (_player.words[speaking]) {
+      _player.words[speaking].classList.add("is-speaking");
+    }
+    _player.spoken = speaking;
   }
-  validWordArray = validWordArray.concat(range);
 
-  return [displayWordArray, validWordArray];
+  _player.raf = requestAnimationFrame(followAudio);
 }
-
-function changeBackgroundColor(element, color) {
-  element.style.backgroundColor = color;
-  /* Accessible text color for bright highlight */
-  element.style.color = "black";
-}
-
-function revertBackgroundColor(element, color) {
-  element.style.backgroundColor = null;
-  element.style.color = color;
-  element.style.transition = "all 0.15s";
-}
-
-/* How to compensate for non-alphanumeric characters to prevent being read in */
 
 /* ========================================================================
  * button highlight
@@ -448,4 +333,152 @@ function dealWithSkip() {
   }
   document.documentElement.scrollTop = 0;
   document.body.scrollTop = 0;
+}
+
+// activity feedback comes from content.json too, so all three languages read naturally.
+function activityFeedback(key) {
+  if (arrLang == null || arrLang[_currLanguage] == null) {
+    return "";
+  }
+  return arrLang[_currLanguage][key] || "";
+}
+
+function announce(region, wasCorrect) {
+  if (region) {
+    region.textContent = activityFeedback(
+      wasCorrect ? "feedback-correct" : "feedback-incorrect"
+    );
+  }
+}
+
+// activity 2: pick the definition that fits the sentence.
+document.querySelectorAll(".multi_img_question").forEach(function (question) {
+  var correct = question.getAttribute("data-correct");
+  var labels = question.querySelectorAll(".image-choice");
+  var radios = question.querySelectorAll('input[type="radio"]');
+  var liveRegion = question.querySelector(".multi-img-live-feedback");
+
+  labels.forEach(function (label, index) {
+    var input = label.querySelector("input");
+
+    function select() {
+      radios.forEach(function (radio) {
+        radio.checked = false;
+      });
+      labels.forEach(function (other) {
+        other.classList.remove("correct", "incorrect");
+        other.setAttribute("aria-checked", "false");
+      });
+
+      input.checked = true;
+      label.setAttribute("aria-checked", "true");
+
+      var wasCorrect = input.value === correct;
+      label.classList.add(wasCorrect ? "correct" : "incorrect");
+      announce(liveRegion, wasCorrect);
+    }
+
+    label.addEventListener("click", select);
+
+    label.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        select();
+      } else if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+        event.preventDefault();
+        labels[(index + 1) % labels.length].focus();
+      } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+        event.preventDefault();
+        labels[(index - 1 + labels.length) % labels.length].focus();
+      }
+    });
+  });
+});
+
+// activities 3-6: circle every copy of the high frequency word.
+// translatePage() writes the passages in later, so the listener goes on the document.
+function toggleCircledWord(word) {
+  var circled = word.classList.toggle("circled");
+  word.setAttribute("aria-pressed", circled ? "true" : "false");
+}
+
+document.addEventListener("click", function (event) {
+  var word = event.target.closest && event.target.closest(".circle-word");
+  if (word) {
+    toggleCircledWord(word);
+  }
+});
+
+document.addEventListener("keydown", function (event) {
+  if (event.key !== "Enter" && event.key !== " ") {
+    return;
+  }
+  var word = event.target.closest && event.target.closest(".circle-word");
+  if (word) {
+    event.preventDefault();
+    toggleCircledWord(word);
+  }
+});
+
+// the right answer is however many target words the passage holds, which differs per language.
+document.querySelectorAll(".hfw-count").forEach(function (box) {
+  box.addEventListener("input", function () {
+    var page = box.closest(".page");
+    var expected = page.querySelectorAll(".circle-word").length;
+    var region = page.querySelector(".hfw-count-feedback");
+    var typed = box.value.trim();
+
+    box.classList.remove("correct", "incorrect");
+    if (typed === "") {
+      region.textContent = "";
+      return;
+    }
+
+    var wasCorrect = Number(typed) === expected;
+    box.classList.add(wasCorrect ? "correct" : "incorrect");
+    announce(region, wasCorrect);
+  });
+});
+
+// activity 7: true or false.
+document.querySelectorAll(".tf-row").forEach(function (row) {
+  var correct = row.getAttribute("data-correct");
+  var faces = row.querySelectorAll(".tf-face");
+  var liveRegion = row.querySelector(".tf-feedback");
+
+  faces.forEach(function (face) {
+    face.addEventListener("click", function () {
+      faces.forEach(function (other) {
+        other.classList.remove("chosen", "correct", "incorrect");
+        other.setAttribute("aria-checked", "false");
+      });
+
+      face.classList.add("chosen");
+      face.setAttribute("aria-checked", "true");
+
+      var wasCorrect = face.getAttribute("data-value") === correct;
+      face.classList.add(wasCorrect ? "correct" : "incorrect");
+      announce(liveRegion, wasCorrect);
+    });
+  });
+});
+
+// circled words and their counts belong to the language that was on screen, so they reset.
+// anything typed is the learner's and is left alone.
+function resetActivities() {
+  document.querySelectorAll(".circle-word").forEach(function (word) {
+    word.classList.remove("circled");
+    word.setAttribute("aria-pressed", "false");
+  });
+  document.querySelectorAll(".hfw-count").forEach(function (box) {
+    box.value = "";
+    box.classList.remove("correct", "incorrect");
+  });
+  document
+    .querySelectorAll(
+      ".multi-img-live-feedback, .tf-feedback, .hfw-count-feedback"
+    )
+    .forEach(function (region) {
+      region.textContent = "";
+    });
 }

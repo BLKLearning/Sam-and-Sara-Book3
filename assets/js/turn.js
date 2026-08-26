@@ -1483,6 +1483,11 @@
           }
         }
 
+        // the page geometry is sized off the book, so refit the text with it
+        if (typeof resizeFont === "function") {
+          resizeFont();
+        }
+
         return this;
       },
 
